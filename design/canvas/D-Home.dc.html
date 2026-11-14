@@ -24,8 +24,10 @@ body{margin:0}
 .d :focus-visible{outline:2px solid var(--acc-tx);outline-offset:3px;border-radius:4px}
 .d section[id]{scroll-margin-top:72px}
 .wrap{max-width:1392px;margin:0 auto;padding-left:24px;padding-right:24px}
+.frame-w{max-width:1416px;margin-left:auto;margin-right:auto}
 .sec{padding-top:clamp(84px,10vw,150px)}
 .mono{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;line-height:1.3;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
+@media (max-width:900px){.mono{font-size:12px}}
 .lab{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--ln)}
 .lab::before{content:"";width:6px;height:6px;background:var(--acc-tx)}
 .xl{margin:0;font-size:clamp(42px,6.25vw,90px);line-height:.93;letter-spacing:-.04em;font-weight:400;text-wrap:balance}
@@ -105,7 +107,10 @@ body{margin:0}
 .offers{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .offers>li:first-child{grid-column:1/-1}
 }
+.msg-step{display:none}
+.offer-toggle{display:none}
 @media (max-width:960px){
+.msg-step{display:inline-flex;align-items:baseline;gap:8px;margin-left:6px;font-size:14px;color:var(--sub)}
 .ag-panel{flex-direction:column;flex-wrap:nowrap!important}
 .ag-chat{order:-1;flex:0 0 auto!important;height:470px;min-height:0!important}
 .ag-msgs{min-height:0;overflow:hidden;justify-content:flex-end}
@@ -139,8 +144,17 @@ body{margin:0}
 .tc{min-height:0!important}
 .how{grid-template-columns:minmax(0,1fr);gap:36px}
 .co-p{font-size:21px}
+.svc{padding:22px 0 26px}
+.svc-tags{display:none!important}
+.offer-title{min-height:0!important}
+.offer.fold .offer-body{padding:20px!important;gap:14px!important}
+.offer.fold .offer-foot{padding:10px 10px 4px 16px!important}
+.offer.fold:not(.open) .offer-more{display:none!important}
+.offer-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--tx);cursor:pointer}
+.offer-toggle .pm{width:32px;height:32px;border-radius:9px;border:1px solid var(--ctl-bd);display:grid;place-items:center;transition:transform .35s cubic-bezier(.16,1,.3,1),background .3s,color .3s}
+.offer.open .offer-toggle .pm{transform:rotate(45deg);background:var(--acc);color:var(--on-acc)}
 }
-@media (prefers-reduced-motion: reduce){.mq,.bub,.td,.act,.bar,.live{animation:none!important}[data-rv],.mk,.btn-l,.btn-t,.lnk-t,.faq .pm{transition:none!important}.mq{width:auto;flex-wrap:wrap;row-gap:10px}.mq-dup,.mq-ctl{display:none!important}}
+@media (prefers-reduced-motion: reduce){.mq,.bub,.td,.act,.bar,.live{animation:none!important}[data-rv],.mk,.btn-l,.btn-t,.lnk-t,.faq .pm,.offer-toggle .pm{transition:none!important}.mq{width:auto;flex-wrap:wrap;row-gap:10px}.mq-dup,.mq-ctl{display:none!important}}
 
 .wd .w{display:inline-block;vertical-align:top;padding:.1em 0 .24em;margin:-.1em 0 -.24em;clip-path:inset(0 -1em)}
 .wd .w>span{display:inline-block}
@@ -191,7 +205,7 @@ h1.pre:has(.wd),h2.pre:has(.wd),h3.pre:has(.wd){opacity:1;filter:none;transform:
 </sc-if>
 </header>
 
-<section aria-label="Introduction" style="padding: 12px 12px 0;">
+<section aria-label="Introduction" class="frame-w" style="padding: 12px 12px 0;">
 <div class="hero" style="position: relative; overflow: hidden; display: flex; min-height: 700px; border: 1px solid var(--ln2); border-radius: 28px; box-shadow: var(--sh2); background-color: var(--frame); background-image: radial-gradient(80% 90% at 78% 30%, var(--glow) 0%, transparent 62%), radial-gradient(var(--dot) 1px, transparent 1px); background-size: auto, 22px 22px;">
 <svg aria-hidden="true" width="100%" height="100%" style="position: absolute; inset: 0; opacity: var(--grain); pointer-events: none;"><filter id="d-grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#d-grain)"></rect></svg>
 
@@ -222,7 +236,7 @@ h1.pre:has(.wd),h2.pre:has(.wd),h3.pre:has(.wd){opacity:1;filter:none;transform:
 </div>
 <ol aria-hidden="true" style="list-style: none; margin: 0; padding: 14px; flex: 0 0 150px; border-left: 1px solid var(--ln); display: flex; flex-direction: column; justify-content: space-between; gap: 6px;">
 <sc-for list="{{nodes}}" as="n" hint-placeholder-count="5">
-<li class="mono" style="display: flex; align-items: center; gap: 8px; font-size: 11px; color: {{n.miniColor}}; transition: color .3s;"><span style="flex: 0 0 8px; height: 8px; border-radius: 2px; background: {{n.miniDot}}; transition: background .3s;"></span>{{n.short}}</li>
+<li class="mono" style="display: flex; align-items: center; gap: 8px; color: {{n.miniColor}}; transition: color .3s;"><span style="flex: 0 0 8px; height: 8px; border-radius: 2px; background: {{n.miniDot}}; transition: background .3s;"></span>{{n.short}}</li>
 </sc-for>
 </ol>
 </div>
@@ -298,7 +312,7 @@ h1.pre:has(.wd),h2.pre:has(.wd),h3.pre:has(.wd){opacity:1;filter:none;transform:
 <div style="display: flex; flex-wrap: wrap; gap: 48px 24px; padding-top: 40px; align-items: flex-start;">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
 <h2 id="an-title" class="lg" data-rv style="max-width: 11ch;"><span class="wd" style="--words: 7;"><span class="w"><span style="--i: 0;">Start</span></span> <span class="w"><span style="--i: 1;">with</span></span> <span class="w"><span style="--i: 2;">an</span></span> <span class="w"><span style="--i: 3;"><span class="nw"><span class="mk">analysis</span>,</span></span></span> <span class="w"><span style="--i: 4;">not</span></span> <span class="w"><span style="--i: 5;">a</span></span> <span class="w"><span style="--i: 6;">guess.</span></span></span></h2>
-<p class="sub" data-rv style="margin: 0; max-width: 46ch;">In two to three weeks we map how work moves through your company, measure every process in hours, and rank what AI can take over by savings and risk. You keep the report, whether or not we build anything.</p>
+<p class="sub" data-rv style="margin: 0; max-width: 46ch;">In one week we map how work moves through your company, measure every process in hours, and rank what AI can take over by savings and risk. You keep the report, whether or not we build anything.</p>
 <ul data-rv style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; max-width: 52ch;">
 <sc-for list="{{deliverables}}" as="d" hint-placeholder-count="4">
 <li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid var(--ln);"><span class="mono" style="flex: 0 0 22px; color: var(--acc-tx); padding-top: 3px;">{{d.n}}</span><span>{{d.text}}</span></li>
@@ -353,7 +367,7 @@ h1.pre:has(.wd),h2.pre:has(.wd),h3.pre:has(.wd){opacity:1;filter:none;transform:
 <sc-if value="{{s.line}}" hint-placeholder-val="{{true}}"><span style="width: 1px; flex: 1; min-height: 14px; background: {{s.lineColor}}; transition: background .3s;"></span></sc-if>
 </div>
 <div style="flex: 1; min-width: 0; padding: 7px 0 12px; display: flex; flex-direction: column; gap: 4px;">
-<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;"><span style="font-weight: 500; font-size: 16px; color: {{s.titleColor}};">{{s.title}}</span><span class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 999px; background: {{s.tagBg}}; color: {{s.tagFg}};">{{s.tag}}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;"><span style="font-weight: 500; font-size: 16px; color: {{s.titleColor}};">{{s.title}}</span><span class="mono" style="padding: 2px 8px; border-radius: 999px; background: {{s.tagBg}}; color: {{s.tagFg}};">{{s.tag}}</span></div>
 <div class="sub" style="font-size: 14px; min-height: 20px;">{{s.detail}}</div>
 <sc-if value="{{s.hasRag}}" hint-placeholder-val="{{false}}">
 <div class="bub" style="display: flex; flex-direction: column; gap: 6px; margin-top: 4px;">
@@ -385,12 +399,12 @@ h1.pre:has(.wd),h2.pre:has(.wd),h3.pre:has(.wd){opacity:1;filter:none;transform:
 <div class="bub" style="align-self: flex-end; max-width: 85%; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: var(--inv); color: var(--on-inv); font-size: 15px; line-height: 1.45;">{{question}}</div>
 </sc-if>
 <sc-if value="{{thinking}}" hint-placeholder-val="{{false}}">
-<div class="bub" style="align-self: flex-start; padding: 13px 14px; border-radius: 14px 14px 14px 4px; background: var(--p3); display: flex; gap: 5px; align-items: center;" aria-label="Agent is thinking"><span class="td"></span><span class="td" style="animation-delay: .2s;"></span><span class="td" style="animation-delay: .4s;"></span></div>
+<div class="bub" style="align-self: flex-start; padding: 13px 14px; border-radius: 14px 14px 14px 4px; background: var(--p3); display: flex; gap: 5px; align-items: center;" aria-label="Agent is thinking"><span class="td"></span><span class="td" style="animation-delay: .2s;"></span><span class="td" style="animation-delay: .4s;"></span><span class="msg-step"><span class="mono">{{stepNo}}</span>{{stepTitle}}</span></div>
 </sc-if>
 <sc-if value="{{answered}}" hint-placeholder-val="{{false}}">
 <div class="bub" style="align-self: flex-start; max-width: 88%; display: flex; flex-direction: column; gap: 8px;">
 <div style="padding: 10px 14px; border-radius: 14px 14px 14px 4px; background: var(--p3); font-size: 15px; line-height: 1.5;">{{answer}}</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px;"><sc-for list="{{sources}}" as="src" hint-placeholder-count="2"><span class="mono pill" style="font-size: 11px;">{{src}}</span></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px;"><sc-for list="{{sources}}" as="src" hint-placeholder-count="2"><span class="mono pill">{{src}}</span></sc-for></div>
 </div>
 </sc-if>
 </div>
@@ -437,7 +451,7 @@ h1.pre:has(.wd),h2.pre:has(.wd),h3.pre:has(.wd){opacity:1;filter:none;transform:
 <sc-if value="{{a.on}}" hint-placeholder-val="{{true}}">
 <div class="bub" aria-live="polite" style="border-radius: 14px; background: var(--acc); color: var(--on-acc); padding: 18px; display: flex; flex-direction: column; gap: 14px;">
 <p style="margin: 0; font-size: 17px; line-height: 1.45; letter-spacing: -0.015em;">{{a.text}}</p>
-<div style="display: flex; flex-wrap: wrap; gap: 6px;"><sc-for list="{{a.sources}}" as="s" hint-placeholder-count="2"><span class="mono pill" style="font-size: 11px; color: var(--on-acc); border-color: var(--on-acc);">{{s}}</span></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px;"><sc-for list="{{a.sources}}" as="s" hint-placeholder-count="2"><span class="mono pill" style="color: var(--on-acc); border-color: var(--on-acc);">{{s}}</span></sc-for></div>
 </div>
 </sc-if>
 </sc-for>
@@ -459,7 +473,7 @@ h1.pre:has(.wd),h2.pre:has(.wd),h3.pre:has(.wd){opacity:1;filter:none;transform:
 <h3 class="md" style="font-size: clamp(24px, 2.4vw, 32px); line-height: 1.1; letter-spacing: -0.03em;">{{s.title}}</h3>
 <div style="min-width: 0; display: flex; flex-direction: column; gap: 14px;">
 <p class="sub" style="margin: 0; max-width: 52ch;">{{s.body}}</p>
-<ul aria-label="Includes" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px;">
+<ul class="svc-tags" aria-label="Includes" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px;">
 <sc-for list="{{s.tags}}" as="t" hint-placeholder-count="4"><li style="padding: 5px 12px; border-radius: 999px; background: var(--p1); border: 1px solid var(--ln); box-shadow: var(--sh1); font-size: 14px; font-weight: 500; color: var(--log);">{{t}}</li></sc-for>
 </ul>
 <sc-if value="{{s.hasLink}}" hint-placeholder-val="{{true}}"><a href="{{s.href}}" class="lnk mono" style="align-self: flex-start;">{{s.linkText}}<span class="lnk-t" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 14 14" fill="currentColor"><path d="M3 1h2v2H3zM5 3h2v2H5zM7 5h2v2H7zM9 6h2v2H9zM5 9h2v2H5zM3 11h2v2H3zM7 7h2v2H7z"></path></svg></span></a></sc-if>
@@ -493,8 +507,8 @@ h1.pre:has(.wd),h2.pre:has(.wd),h3.pre:has(.wd){opacity:1;filter:none;transform:
 <div class="mono lab" data-rv>How we work</div>
 <h2 id="how-title" class="lg" data-rv style="padding: 40px 0 40px; max-width: 14ch;"><span class="wd" style="--words: 5;"><span class="w"><span style="--i: 0;">From</span></span> <span class="w"><span style="--i: 1;">first</span></span> <span class="w"><span style="--i: 2;">call</span></span> <span class="w"><span style="--i: 3;">to</span></span> <span class="w"><span style="--i: 4;"><span class="nw"><span class="mk">running agent</span>.</span></span></span></span></h2>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; padding: 28px 0; margin-bottom: 64px; border-top: 1px solid var(--ln); border-bottom: 1px solid var(--ln);">
-<h3 class="lg" data-rv aria-label="30 minutes, 2 to 3 weeks, N weeks" style="font-size: clamp(32px, 4.6vw, 68px);"><span class="wd" style="--words: 3;"><span class="w"><span style="--i: 0;"><span class="nw">30 min</span>&nbsp;<span class="sub" aria-hidden="true">/</span></span></span> <span class="w"><span style="--i: 1;"><span class="nw">2–3 weeks</span>&nbsp;<span class="sub" aria-hidden="true">/</span></span></span> <span class="w"><span style="--i: 2;"><span class="nw">[N] weeks.</span></span></span></span></h3>
-<p class="sub" data-rv style="--dl: .35s; margin: 0; max-width: 38ch;">A free first call. A process analysis in two to three weeks. Then your first agent, tested on your real cases before it goes live.</p>
+<h3 class="lg" data-rv aria-label="30 minutes, 1 week, 2 to 6 weeks" style="font-size: clamp(32px, 4.6vw, 68px);"><span class="wd" style="--words: 3;"><span class="w"><span style="--i: 0;"><span class="nw">30 min</span>&nbsp;<span class="sub" aria-hidden="true">/</span></span></span> <span class="w"><span style="--i: 1;"><span class="nw">1 week</span>&nbsp;<span class="sub" aria-hidden="true">/</span></span></span> <span class="w"><span style="--i: 2;"><span class="nw">2–6 weeks.</span></span></span></span></h3>
+<p class="sub" data-rv style="--dl: .35s; margin: 0; max-width: 38ch;">A free first call. A process analysis in one week. Then your first agent, tested on your real cases before it goes live.</p>
 </div>
 <ol class="how">
 <li data-rv style="display: flex; flex-direction: column; gap: 14px;"><span class="mono">01.</span><h3 class="md">Free call.</h3><p class="sub" style="margin: 0; max-width: 30ch;">We learn how your team works and where time goes.</p></li>
@@ -516,10 +530,11 @@ h1.pre:has(.wd),h2.pre:has(.wd),h3.pre:has(.wd){opacity:1;filter:none;transform:
 </div>
 <ol class="offers" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 8px;">
 <sc-for list="{{offers}}" as="o" hint-placeholder-count="3">
-<li class="panel {{o.flip}}" data-rv style="--dl: {{o.delay}}; padding: 8px; display: flex; flex-direction: column; background: var(--chat);">
-<div style="flex: 1; border-radius: 14px; background: var(--p2); padding: 24px; display: flex; flex-direction: column; gap: 22px;">
+<li class="panel offer {{o.flip}} {{o.foldCls}}" data-rv style="--dl: {{o.delay}}; padding: 8px; display: flex; flex-direction: column; background: var(--chat);">
+<div class="offer-body" style="flex: 1; border-radius: 14px; background: var(--p2); padding: 24px; display: flex; flex-direction: column; gap: 22px;">
 <div class="mono" style="display: flex; justify-content: space-between; align-items: center; gap: 12px;"><span style="display: flex; align-items: center; gap: 8px;">{{o.n}}<sc-if value="{{o.rec}}" hint-placeholder-val="{{false}}"><span class="pill" style="min-height: 22px; border-color: var(--acc-bd); background: var(--acc); color: var(--on-acc);">Recommended</span></sc-if></span><span>Timeline: <span style="color: var(--tx);">{{o.time}}</span></span></div>
-<h3 class="md" style="min-height: 3.6em;">{{o.title}}. <span class="sub">{{o.line}}</span></h3>
+<h3 class="md offer-title" style="min-height: 3.6em;">{{o.title}}. <span class="sub">{{o.line}}</span></h3>
+<div class="offer-more" style="flex: 1; display: flex; flex-direction: column; gap: 22px;">
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; font-size: 15px;">
 <sc-for list="{{o.items}}" as="i" hint-placeholder-count="5">
 <li style="display: flex; gap: 10px; align-items: flex-start;"><span aria-hidden="true" style="flex: 0 0 18px; height: 18px; margin-top: 2px; border-radius: 50%; border: 1px solid var(--ln2); display: grid; place-items: center;"><svg width="9" height="9" fill="none" style="stroke: var(--acc-tx);" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 4.8l2 2L7.5 2.4"></path></svg></span><span>{{i}}</span></li>
@@ -527,9 +542,11 @@ h1.pre:has(.wd),h2.pre:has(.wd),h3.pre:has(.wd){opacity:1;filter:none;transform:
 </ul>
 <span class="mono" style="margin-top: auto;">{{o.when}}</span>
 </div>
-<div style="padding: 16px 16px 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+</div>
+<div class="offer-foot" style="padding: 16px 16px 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
 <sc-if value="{{o.rec}}" hint-placeholder-val="{{true}}"><a href="D-Contact.dc.html" class="btn" aria-label="Book a free call"><span class="btn-l">Book a free call</span><span class="btn-t" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M3 1h2v2H3zM5 3h2v2H5zM7 5h2v2H7zM9 6h2v2H9zM5 9h2v2H5zM3 11h2v2H3zM7 7h2v2H7z"></path></svg></span></a></sc-if>
 <span style="font-size: 26px; letter-spacing: -0.03em;">{{o.price}} <span class="mono">{{o.unit}}</span></span>
+<sc-if value="{{o.fold}}" hint-placeholder-val="{{false}}"><button type="button" class="mono offer-toggle" onClick="{{o.toggle}}" aria-expanded="{{o.openStr}}" aria-label="{{o.detailsAria}}">Details<span class="pm" aria-hidden="true"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 1v10M1 6h10"></path></svg></span></button></sc-if>
 </div>
 </li>
 </sc-for>
@@ -571,7 +588,7 @@ h1.pre:has(.wd),h2.pre:has(.wd),h3.pre:has(.wd){opacity:1;filter:none;transform:
 </div>
 </section>
 
-<section aria-labelledby="cta-title" class="sec" style="padding-left: 12px; padding-right: 12px;">
+<section aria-labelledby="cta-title" class="sec frame-w" style="padding-left: 12px; padding-right: 12px;">
 <div style="position: relative; overflow: hidden; border: 1px solid var(--ln2); border-radius: 28px; padding: clamp(48px, 7vw, 110px) 24px clamp(44px, 6vw, 90px); text-align: center; --cover: var(--frame); background-color: var(--frame); background-image: radial-gradient(70% 90% at 50% 0%, var(--glow) 0%, transparent 65%), radial-gradient(var(--dot) 1px, transparent 1px); background-size: auto, 22px 22px; display: flex; flex-direction: column; align-items: center; gap: 28px;">
 <span class="mono" data-rv>One process is enough to start</span>
 <h2 id="cta-title" class="xl" data-rv style="max-width: 14ch;"><span class="wd" style="--words: 5;"><span class="w"><span style="--i: 0;">Which</span></span> <span class="w"><span style="--i: 1;">process</span></span> <span class="w"><span style="--i: 2;">should</span></span> <span class="w"><span style="--i: 3;"><span class="mk">run itself</span></span></span> <span class="w"><span style="--i: 4;">first?</span></span></span></h2>
@@ -589,7 +606,7 @@ h1.pre:has(.wd),h2.pre:has(.wd),h3.pre:has(.wd){opacity:1;filter:none;transform:
 </div>
 </section>
 
-<footer style="padding: 12px 12px 12px;">
+<footer class="frame-w" style="padding: 12px 12px 12px;">
 <div class="panel" style="border-radius: 28px; padding: clamp(24px, 3vw, 44px); display: flex; flex-wrap: wrap; gap: 40px 24px; justify-content: space-between; align-items: flex-end;">
 <div style="display: flex; flex-direction: column; gap: 22px; min-width: 0;">
 <a href="mailto:ferbertigo@gmail.com" style="font-size: clamp(24px, 3vw, 44px); letter-spacing: -0.03em; text-decoration: none; overflow-wrap: anywhere;">ferbertigo@gmail.com</a>
@@ -607,7 +624,7 @@ h1.pre:has(.wd),h2.pre:has(.wd),h3.pre:has(.wd){opacity:1;filter:none;transform:
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":11900}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { q: 0, sc: -1, step: -1, answered: false, wf: 0, paused: false, mqPaused: false, loading: true, leaving: false, pct: 0, theme: 'auto', menu: false }; this.timers = []; }
+  constructor(props) { super(props); this.state = { q: 0, sc: -1, step: -1, answered: false, wf: 0, paused: false, mqPaused: false, loading: true, leaving: false, pct: 0, theme: 'auto', menu: false, offerOpen: {} }; this.timers = []; }
   componentDidMount() {
     var self = this;
     try { var saved = window.localStorage.getItem('ferbert-theme'); if (saved === 'light' || saved === 'dark') { this.setState({ theme: saved }); } } catch (e) {}
@@ -791,14 +808,21 @@ class Component extends DCLogic {
     ].map(function (t, i) { t.delay = (i * 0.07) + 's'; return t; });
 
     var offers = [
-      { title: 'Process analysis', time: '2–3 weeks', line: 'Know what to automate before you pay for building.', when: 'Recommended first step', items: ['A map of your key processes', 'Hours per week, measured with your team', 'What AI can take over, ranked by savings and risk', 'A build plan with cost, timeline and payback', 'The report is yours to keep'], price: '[PRICE]', unit: 'fixed' },
-      { title: 'Agent build', time: '[N] weeks', line: 'Your first agents, built, tested and handed over.', when: 'Best if you already know the process', items: ['The agents your analysis ranks highest', 'Connected to the tools you already use', 'Tested on your real cases', 'Human review where the agent is unsure', 'Training for your team'], price: 'By estimate', unit: '' },
-      { title: 'Run and improve', time: 'Ongoing', line: 'We keep your agents healthy and make them better.', when: 'Best if agents are already running', items: ['Monitoring and alerts', 'Cost tracking for each agent', 'Fixes when a tool or a model changes', 'Monthly improvements'], price: '[RATE]', unit: '/ hour' }
-    ].map(function (o, i) { o.n = '0' + (i + 1); o.delay = (i * 0.08) + 's'; o.rec = i === 0; o.flip = i === 0 ? 'flip' : ''; return o; });
+      { title: 'Process analysis', time: '1 week', line: 'Know what to automate before you pay for building.', when: 'Recommended first step', items: ['A map of your key processes', 'Hours per week, measured with your team', 'What AI can take over, ranked by savings and risk', 'A build plan with cost, timeline and payback', 'The report is yours to keep'], price: '€500', unit: 'fixed' },
+      { title: 'Agent build', time: '2–6 weeks', line: 'Your first agents, built, tested and handed over.', when: 'Best if you already know the process', items: ['The agents your analysis ranks highest', 'Connected to the tools you already use', 'Tested on your real cases', 'Human review where the agent is unsure', 'Training for your team'], price: 'By estimate', unit: '' },
+      { title: 'Run and improve', time: 'Ongoing', line: 'We keep your agents healthy and make them better.', when: 'Best if agents are already running', items: ['Monitoring and alerts', 'Cost tracking for each agent', 'Fixes when a tool or a model changes', 'Monthly improvements'], price: 'from €65', unit: '/ hour' }
+    ].map(function (o, i) {
+      o.n = '0' + (i + 1); o.delay = (i * 0.08) + 's'; o.rec = i === 0; o.flip = i === 0 ? 'flip' : '';
+      // Phones: offers 2 and 3 fold to title and price; Details opens the list.
+      var open = !!self.state.offerOpen[i];
+      o.fold = i > 0; o.foldCls = o.fold ? (open ? 'fold open' : 'fold') : ''; o.openStr = open ? 'true' : 'false'; o.detailsAria = 'Details: ' + o.title;
+      o.toggle = function () { var n = Object.assign({}, self.state.offerOpen); n[i] = !n[i]; self.setState({ offerOpen: n }); };
+      return o;
+    });
 
     var faq = [
       { q: 'Do we need an AI strategy before we talk to you?', a: 'No. You need one process that costs your team too many hours. The process analysis turns that into a ranked list of what to automate first, with cost and expected savings.' },
-      { q: 'How fast will we see something working?', a: 'The process analysis takes two to three weeks. The first agent is live [N] weeks after that, depending on the process and the tools it connects to.' },
+      { q: 'How fast will we see something working?', a: 'The process analysis takes one week. The first agent is live two to six weeks after that, depending on the process and the tools it connects to.' },
       { q: 'Will agents replace people on our team?', a: 'Agents take over the repetitive steps: reading, checking, entering data, answering routine questions. Unclear and sensitive cases go to your team, and people approve what matters.' },
       { q: 'What happens to our data?', a: 'We build on EU-hosted infrastructure and EU-region AI models, and show you where each part runs. We sign a data processing agreement before any personal data touches an agent.' },
       { q: 'Will you show our project to other clients?', a: 'No. Your project stays confidential. We never name clients or show their automations without permission.' },
@@ -828,7 +852,7 @@ class Component extends DCLogic {
       nodes: nodes, logs: logs, tools: tools, deliverables: deliverables, report: report,
       steps: steps, asks: asks, busy: busy, busyStr: busy ? 'true' : 'false', liveCls: this.state.paused ? '' : 'live',
       timer: cur ? (this.state.answered ? 'Answered in 5.1 s' : (st * 0.85).toFixed(1) + ' s') : 'Waiting for a question',
-      hasQuestion: !!cur, question: cur ? cur.ask : '', thinking: busy, answered: this.state.answered,
+      hasQuestion: !!cur, question: cur ? cur.ask : '', thinking: busy, stepNo: busy ? (st + 1) + '/' + stepDefs.length : '', stepTitle: busy ? stepDefs[st].title : '', answered: this.state.answered,
       answer: cur ? cur.answer : '', sources: cur ? cur.sources : [],
       questions: questions, docs: docs, answers: answers,
       services: services, trust: trust, offers: offers, faq: faq
