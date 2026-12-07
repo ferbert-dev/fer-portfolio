@@ -9,7 +9,7 @@ import type { Dictionary } from './index';
  */
 export const de: Dictionary = {
   "meta": {
-    "title": "[DE] Ferbert — AI process analysis and agents",
+    "title": "[DE] Ferbert | AI process analysis and agents",
     "description": "[DE] Ferbert analyses how your company works, shows which processes AI can take over and what that saves, then builds the agents that run them."
   },
   "common": {
@@ -822,7 +822,7 @@ export const de: Dictionary = {
     }
   },
   "contact": {
-    "metaTitle": "[DE] Contact — Ferbert",
+    "metaTitle": "[DE] Contact | Ferbert",
     "label": "[DE] Contact",
     "title": {
       "before": "[DE] Tell us what eats your ",
@@ -915,7 +915,7 @@ export const de: Dictionary = {
     }
   },
   "blog": {
-    "metaTitle": "[DE] Blog — Ferbert",
+    "metaTitle": "[DE] Blog | Ferbert",
     "label": "[DE] Blog",
     "title": {
       "before": "[DE] What we learn building ",
@@ -964,14 +964,14 @@ export const de: Dictionary = {
     ]
   },
   "legal": {
-    "metaTitle": "[DE] Impressum and privacy — Ferbert",
+    "metaTitle": "[DE] Impressum and privacy | Ferbert",
     "title": {
       "before": "[DE] Impressum and ",
       "mark": "privacy",
       "after": "."
     },
     "privacyOnly": {
-      "metaTitle": "[DE] Privacy — Ferbert",
+      "metaTitle": "[DE] Privacy | Ferbert",
       "title": {
         "before": "[DE] Your data and ",
         "mark": "privacy",
