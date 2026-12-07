@@ -25,3 +25,19 @@ export function organizationJsonLd(description: string): string {
   // "<" is escaped so the copy can never close the script tag.
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
+
+/**
+ * Page metadata with its own link preview. Next merges metadata shallowly, so a
+ * page that sets openGraph or twitter replaces the layout's whole object: every
+ * field the preview needs is repeated here. The image comes from the nearest
+ * opengraph-image file and is added by Next.
+ */
+export function pageMetadata({ title, description, url, canonical = true }: { title: string; description: string; url: string; canonical?: boolean }) {
+  return {
+    title,
+    description,
+    ...(canonical ? { alternates: { canonical: url } } : {}),
+    openGraph: { title, description, url, type: 'website' as const, siteName: site.name },
+    twitter: { card: 'summary_large_image' as const, title, description },
+  };
+}

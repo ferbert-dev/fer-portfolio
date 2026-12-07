@@ -6,11 +6,13 @@ import { ArrowTile, ButtonFace } from '@/components/ui/Button';
 import { Page, PageHeader, PageLead } from '@/components/ui/Layout';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { tag } from '@/lib/analytics';
+import { pageMetadata } from '@/lib/seo';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/contact'>): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return { title: getDictionary(locale).contact.metaTitle, alternates: { canonical: localeHref(locale, '/contact') } };
+  const c = getDictionary(locale).contact;
+  return pageMetadata({ title: c.metaTitle, description: c.lead, url: localeHref(locale, '/contact') });
 }
 
 const channels: Record<string, Channel | null> = {

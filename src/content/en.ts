@@ -576,6 +576,7 @@ export const en = {
 
   legal: {
     metaTitle: 'Impressum and privacy | Ferbert',
+    metaDescription: 'We only collect what we need to answer you and run this website.',
     title: { before: 'Impressum and ', mark: 'privacy', after: '.' },
     /** Used while the Impressum is hidden (site.showImpressum). */
     privacyOnly: { metaTitle: 'Privacy | Ferbert', title: { before: 'Your data and ', mark: 'privacy', after: '.' } },
