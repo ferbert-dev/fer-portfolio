@@ -600,7 +600,7 @@ export const en = {
       title: 'Privacy notice',
       paragraphs: [
         'We only collect what we need to answer you and run this website. When you write to us through the contact form, we use your name, email, company and message to reply. We keep enquiries for 12 months after our last contact, and never sell or share them for advertising. You can withdraw your consent and ask us to delete your data at any time.',
-        'This website is hosted by Vercel Inc. To learn which pages are useful, we use Vercel Web Analytics. It sets no cookies and does not identify you: visits are counted with a hash of the request that is discarded after 24 hours, and we only see totals such as page views, the referring website, country, browser and device type. We do not record names, email addresses or anything you type.',
+        'This website is hosted by Vercel Inc. To learn which pages are useful and where visitors get stuck, we use Vercel Web Analytics and Umami (umami.is). Neither sets cookies or identifies you; Vercel counts visits with a hash of the request that is discarded after 24 hours. We see totals such as page views, the referring website, country, browser and device type, and anonymous actions: how far a page is scrolled, which sections and buttons are used, and which contact form fields are filled in. We do not record names, email addresses or anything you type.',
       ],
     },
     ai: {

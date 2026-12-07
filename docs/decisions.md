@@ -4,6 +4,13 @@ Decisions made by the owner, Igor Ferbert. Dated 2026-10-10 unless noted. Decisi
 
 ## In force
 
+### 24. Umami for events; link previews per page
+2026-12-07: Vercel Hobby records page views only, and the owner wants to see where visitors stop, how far they scroll, which buttons they use and where the contact form is abandoned. Chosen: Umami Cloud next to Vercel Web Analytics (option 2 of three; Vercel Pro and self-hosted Umami were the others).
+- Script `cloud.umami.is/script.js`, website id in `src/content/site.ts` (`umami`, set to null to switch off). It counts only on the public address (`data-domains`), never on previews or localhost, and leaves query strings out of page views. CSP allows `cloud.umami.is` (script) and `gateway.umami.is` (sending).
+- New events: `scroll_depth`, `page_exit`, `calculator_use`, `offer_details`, and the form funnel `form_start`, `form_field`, `form_error`, `form_abandon`. Field names only, never what is typed. Full list in [analytics.md](analytics.md).
+- The privacy notice names both services and the anonymous actions recorded (site and canvas D-Legal).
+- Link previews: every page has its own title, description and share image (contact, privacy and blog draw their own headline; home keeps the hero).
+
 ### 23. No GitHub on the site
 2026-12-07: the owner's GitHub is not shown to visitors: no footer link, no row on the contact page, not in the search data, and not in the copy or the design canvas. The code repository itself stays on GitHub; it is how Vercel deploys the site.
 
