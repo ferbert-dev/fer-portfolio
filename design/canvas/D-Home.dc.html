@@ -161,7 +161,7 @@ body{margin:0}
 .ag-msgs{min-height:0;overflow:hidden;justify-content:flex-end}
 .ag-steps{flex:0 0 auto!important;min-height:0;border-right:0!important;border-top:1px solid var(--ln)}
 }
-@media (max-width:520px){.ag-chat{height:620px}.wf-log{min-height:210px!important}}
+@media (max-width:520px){.ag-chat{height:620px}.wf-log{min-height:210px!important}.hero-lbl{letter-spacing:.03em}}
 @media (max-width:1279px){.tagl{display:none!important}}
 .nw{white-space:nowrap}.nw .mk{white-space:normal}
 .hrs{flex:none;white-space:nowrap}
@@ -265,7 +265,7 @@ h1.pre:has(.wd),h2.pre:has(.wd),h3.pre:has(.wd){opacity:1;filter:none;transform:
 
 <div style="position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 28px; padding: clamp(28px, 4vw, 56px) clamp(20px, 3vw, 44px) clamp(20px, 2.4vw, 32px);">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px;">
-<span class="mono" data-rv>Process analysis first · then agents</span>
+<span class="mono hero-lbl" data-rv>Process analysis first · then agents</span>
 <span aria-hidden="true" style="display: flex; gap: 5px;"><span style="width: 5px; height: 5px; border-radius: 50%; background: var(--ln4);"></span><span style="width: 5px; height: 5px; border-radius: 50%; background: var(--ln4);"></span><span style="width: 5px; height: 5px; border-radius: 50%; background: var(--tx);"></span></span>
 </div>
 <h1 class="xl" data-rv aria-label="Find the work AI should do. Then let agents do it." style="max-width: 15.5ch;"><span class="wd" style="--words: 11;"><span class="w"><span style="--i: 0;">Find</span></span> <span class="w"><span style="--i: 1;">the</span></span> <span class="w"><span style="--i: 2;">work</span></span> <span class="w"><span style="--i: 3;">AI</span></span> <span class="w"><span style="--i: 4;">should</span></span> <span class="w"><span style="--i: 5;">do.</span></span> <span class="w"><span style="--i: 6;">Then</span></span> <span class="w"><span style="--i: 7;">let</span></span> <span class="w"><span style="--i: 8;"><span class="mk">agents</span></span></span> <span class="w"><span style="--i: 9;">do</span></span> <span class="w"><span style="--i: 10;">it.</span></span></span></h1>
@@ -306,15 +306,15 @@ h1.pre:has(.wd),h2.pre:has(.wd),h3.pre:has(.wd){opacity:1;filter:none;transform:
 </div>
 </section>
 
-<section aria-label="Tools we connect" class="wrap" style="padding-top: 28px;">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0 0 8px;">
+<section aria-label="Tools we connect" style="padding-top: 28px;">
+<div class="wrap" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0 auto 8px;">
 <p class="mono" data-rv style="margin: 0;">We connect agents to the tools you already use, for example</p>
 <button type="button" class="mono qb mq-ctl" onClick="{{toggleMq}}" aria-label="{{mqAria}}" style="flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--ctl-bd); background: transparent; color: var(--tx);">
 <sc-if value="{{mqPaused}}" hint-placeholder-val="{{false}}"><svg width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M2 1v8l7-4z"></path></svg></sc-if>
 <sc-if value="{{mqRunning}}" hint-placeholder-val="{{true}}"><svg width="10" height="10" fill="currentColor" aria-hidden="true"><rect x="1.5" y="1" width="2.6" height="8"></rect><rect x="6" y="1" width="2.6" height="8"></rect></svg></sc-if>
 {{mqLabel}}</button>
 </div>
-<div class="mq-box" data-rv style="overflow: hidden; border-radius: 10px; background: var(--acc);">
+<div class="mq-box" data-rv style="overflow: hidden; background: var(--acc);">
 <div class="mq mono {{mqCls}}" style="color: var(--on-acc); padding: 14px 0;">
 <sc-for list="{{tools}}" as="t" hint-placeholder-count="12"><span style="padding: 0 clamp(28px, 4vw, 64px);">{{t}}</span></sc-for>
 <sc-for list="{{tools}}" as="t" hint-placeholder-count="12"><span class="mq-dup" aria-hidden="true" style="padding: 0 clamp(28px, 4vw, 64px);">{{t}}</span></sc-for>
