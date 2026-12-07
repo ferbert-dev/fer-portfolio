@@ -1,13 +1,37 @@
+import type { ReactNode } from 'react';
 import type { Dictionary } from '@/content';
+import { Pill } from '@/components/ui/Controls';
 import { Heading, Lead, SectionLabel } from '@/components/ui/Heading';
 import { Section } from '@/components/ui/Layout';
+import { LogoMark } from '@/components/ui/icons';
 import { pad } from './format';
 
 type Home = Dictionary['home'];
 
-function HowStep({ i, step, delay }: { i: number; step: Home['how']['steps'][number]; delay?: string }) {
+const Check = () => (
+  <span className="how-chk" aria-hidden="true">
+    <svg width="9" height="9" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M1.5 4.8l2 2L7.5 2.4" /></svg>
+  </span>
+);
+
+/**
+ * A small piece of what the client gets at each step, built from the samples shown
+ * elsewhere on the page (sample report, invoice workflow), so nothing new is claimed.
+ * Decorative for screen readers: the step's text says the same.
+ */
+function Artefact({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <li className="how-step" data-rv="" style={delay ? { ['--dl' as string]: delay } : undefined}>
+    <div className="panel how-art" aria-hidden="true">
+      <span className="mono">{label}</span>
+      {children}
+    </div>
+  );
+}
+
+function HowStep({ i, step, art, delay }: { i: number; step: Home['how']['steps'][number]; art: ReactNode; delay: number }) {
+  return (
+    <li className="how-step" data-rv="" style={{ ['--dl' as string]: `${delay}s` }}>
+      {art}
       <span className="mono">{pad(i)}.</span>
       <h3 className="md">{step.title}</h3>
       <p className="sub">{step.body}</p>
@@ -15,9 +39,40 @@ function HowStep({ i, step, delay }: { i: number; step: Home['how']['steps'][num
   );
 }
 
-export function HowWeWork({ how }: { how: Home['how'] }) {
+export function HowWeWork({ how, report, workflow, you }: { how: Home['how']; report: Home['analysis']['report']; workflow: Home['workflow']; you: string }) {
   const [a, b, c] = how.cadence;
   const slash = <span className="sub" aria-hidden="true">/</span>;
+  const row = report.rows[0];
+  const logs = workflow.logs;
+  const last = logs[logs.length - 1];
+  const art = how.artefacts;
+  const arts = [
+    <Artefact key="call" label={art.call}>
+      <div className="how-pair">
+        <span className="how-logo"><LogoMark size={16} /></span>
+        <svg width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M6 0v12M0 6h12" /></svg>
+        <span className="mono how-you">{you}</span>
+      </div>
+    </Artefact>,
+    <Artefact key="report" label={art.report}>
+      <div className="how-rep">
+        <span className="how-rep-name">{row.name}<Pill tone="good">{report.levels.high}</Pill></span>
+        <span className="rep-bar"><span className="bar" style={{ ['--w' as string]: '100%' }} /><span className="mono hrs">{row.before} {report.unit}</span></span>
+        <span className="rep-bar after"><span className="bar" style={{ ['--w' as string]: `${Math.max(4, Math.round((row.after / row.before) * 100))}%` }} /><span className="mono hrs">{row.after} {report.unit}</span></span>
+      </div>
+    </Artefact>,
+    <Artefact key="test" label={art.test}>
+      <ul className="list mono how-log">
+        {[logs[0], logs[2], logs[3]].map((l) => <li key={l.t + l.msg}><Check /><span>{l.msg}</span></li>)}
+      </ul>
+    </Artefact>,
+    <Artefact key="run" label={art.run}>
+      <div className="how-run">
+        <span className="mono c-tx how-run-name"><span className="hc-dot live" />{workflow.name} · <span className="c-acc">{workflow.railStatus.running}</span></span>
+        <span className="mono how-run-log"><span className="wf-time">{last.t}</span> {last.msg}</span>
+      </div>
+    </Artefact>,
+  ];
   return (
     <Section id="how" titleId="how-title">
       <SectionLabel>{how.label}</SectionLabel>
@@ -34,18 +89,7 @@ export function HowWeWork({ how }: { how: Home['how'] }) {
         <Lead width="38ch" style={{ ['--dl' as string]: '.35s' }}>{how.cadenceLead}</Lead>
       </div>
       <ol className="how">
-        <HowStep i={0} step={how.steps[0]} />
-        <li className="how-x" aria-hidden="true" data-rv="" style={{ ['--dl' as string]: '.08s' }}>
-          <div className="tile"><svg width="34" height="34" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M17 5v24M5 17h24M9 9l16 16M25 9L9 25" /></svg></div>
-        </li>
-        <HowStep i={1} step={how.steps[1]} delay=".16s" />
-        <li className="how-x" aria-hidden="true" />
-        <li className="how-x" aria-hidden="true" />
-        <HowStep i={2} step={how.steps[2]} />
-        <li className="how-x" aria-hidden="true" data-rv="" style={{ ['--dl' as string]: '.08s' }}>
-          <div className="tile"><svg width="38" height="30" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l8 12 8-12 8 12 8-12" /></svg></div>
-        </li>
-        <HowStep i={3} step={how.steps[3]} delay=".16s" />
+        {how.steps.map((s, i) => <HowStep key={s.title} i={i} step={s} art={arts[i]} delay={i * 0.08} />)}
       </ol>
     </Section>
   );

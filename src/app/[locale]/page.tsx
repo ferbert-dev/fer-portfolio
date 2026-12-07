@@ -37,12 +37,12 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
       <Hero hero={h.hero} workflow={h.workflow} common={t.common} contactHref={contact} />
       <ToolMarquee tools={h.tools} common={t.common} />
       <Workflow workflow={h.workflow} common={t.common} />
-      <Analysis analysis={h.analysis} cta={t.common.cta} contactHref={contact} />
+      <Analysis analysis={h.analysis} cta={t.common.cta} contactHref={contact} locale={locale} />
       <AgentDemo agent={h.agent} demo={t.common.demo} />
       <DocumentsDemo knowledge={h.knowledge} />
       <Services services={h.services} />
       <Trust trust={h.trust} legalHref={localeHref(locale, '/legal#privacy')} />
-      <HowWeWork how={h.how} />
+      <HowWeWork how={h.how} report={h.analysis.report} workflow={h.workflow} you={h.closing.you} />
       <Pricing pricing={h.pricing} cta={t.common.cta} contactHref={contact} />
       <Company company={h.company} />
       <Faq faq={h.faq} write={t.common.write} />

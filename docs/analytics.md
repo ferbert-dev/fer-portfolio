@@ -25,7 +25,7 @@ All events are defined in `src/lib/analytics.ts`. Elements are tagged with `data
 | Event | `location` | `label` | When |
 |---|---|---|---|
 | `section_view` | page path, e.g. `/` | section id: `hero`, `tools`, `workflow`, `analysis`, `demos`, `knowledge`, `services`, `trust`, `how`, `start`, `company`, `faq`, `closing` | A section reaches the upper half of the window, once per page view |
-| `cta_click` | `header`, `menu`, `hero`, `analysis`, `pricing`, `closing`, `contact` | `book-call`, `watch-agent`, `booking` | A main call to action is clicked |
+| `cta_click` | `header`, `menu`, `hero`, `analysis`, `pricing`, `closing`, `contact` | `book-call`, `watch-agent`, `booking`, `calculator` | A main call to action is clicked (`calculator`: "Send these numbers" under the savings estimate) |
 | `nav_click` | `header`, `menu`, `footer`, `services`, `trust` | link target, e.g. `/#demos`, `privacy`, `github` | A navigation link is clicked |
 | `email_click` | `closing`, `faq`, `footer` | – | The email link is clicked |
 | `demo_question` | `support`, `documents` | the question text | A question is asked in a demo |

@@ -111,6 +111,22 @@ export const en = {
         'What AI can take over, ranked by savings and risk',
         'A build plan with cost, timeline and expected payback',
       ],
+      /** Savings estimate on the visitor's own numbers (Calculator.tsx). {weeks} is the working weeks used. */
+      calc: {
+        title: 'Estimate your own numbers.',
+        lead: 'Rough numbers are enough. The analysis measures the real ones.',
+        people: 'People doing this work',
+        hours: 'Hours each, per week',
+        share: 'Share an agent could take over',
+        shareHint: 'Your guess. The analysis measures it per process.',
+        cost: 'Cost per hour in euros (optional)',
+        costPlaceholder: 'e.g. 40',
+        weekly: 'hours a week back',
+        yearly: 'hours a year',
+        money: 'a year in working time',
+        note: 'Over {weeks} working weeks. An estimate, not a promise.',
+        send: 'Send these numbers',
+      },
       report: {
         title: 'Process analysis',
         note: 'Sample report · fictional company',
@@ -341,6 +357,8 @@ export const en = {
       title: { before: 'From first call to ', mark: 'running agent', after: '.' },
       cadence: ['30 min', '1 week', '2–6 weeks.'],
       cadenceLabel: '30 minutes, 1 week, 2 to 6 weeks',
+      /** Labels of the small example card above each step (data from the sample report and workflow). */
+      artefacts: { call: 'Free call · 30 min · Video', report: 'Sample report', test: 'Test run', run: 'After launch' },
       cadenceLead: 'A free first call. A process analysis in one week. Then your first agent, tested on your real cases before it goes live.',
       steps: [
         { title: 'Free call.', body: 'We learn how your team works and where time goes.' },
@@ -495,6 +513,8 @@ export const en = {
       message: 'Which process takes your team too long?',
       placeholder: 'e.g. Two people spend most of Monday copying orders from email into our ERP.',
       hint: 'Who does it, how often, in which tools. Rough numbers are fine.',
+      /** Written into the message when the visitor comes from the savings estimate. */
+      estimate: 'My estimate from your website: {people} people, {hours} hours a week each, about {share} % an agent could take over: about {weekly} hours a week back.',
       opensMail: 'Opens your email app with the message ready to send.',
       privacy: 'We only use your details to reply.',
       privacyLink: 'Privacy',
