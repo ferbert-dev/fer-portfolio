@@ -83,7 +83,6 @@ export const de: Dictionary = {
         "label": "[DE] Contact"
       }
     ],
-    "github": "[DE] GitHub",
     "impressum": "[DE] Impressum",
     "privacy": "[DE] Privacy"
   },
@@ -859,10 +858,6 @@ export const de: Dictionary = {
       {
         "name": "[DE] X",
         "key": "x"
-      },
-      {
-        "name": "[DE] GitHub",
-        "key": "github"
       }
     ],
     "form": {

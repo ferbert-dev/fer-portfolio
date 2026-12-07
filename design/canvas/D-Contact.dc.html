@@ -126,7 +126,7 @@ body{margin:0}
 </a>
 <div class="panel ct-ch" style="padding: clamp(20px, 2.4vw, 32px);">
 <div class="mono" style="padding-bottom: 14px;">Other ways to reach us</div>
-<sc-for list="{{channels}}" as="c" hint-placeholder-count="2">
+<sc-for list="{{channels}}" as="c" hint-placeholder-count="1">
 <a class="ch" href="{{c.href}}">
 <span class="mono" style="flex: 0 0 96px; color: var(--tx);">{{c.name}}</span>
 <span class="sub" style="flex: 1; min-width: 0; overflow-wrap: anywhere;">{{c.handle}}</span>
@@ -178,7 +178,7 @@ body{margin:0}
 </div>
 </div>
 <div class="mono" style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start;">
-<span style="display: flex; flex-wrap: wrap; gap: 8px 22px;"><a class="navl" href="https://github.com/ferbert-dev" style="padding: 0;">GitHub</a><a class="navl" href="D-Legal.dc.html" style="padding: 0;">Privacy</a></span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px 22px;"><a class="navl" href="D-Legal.dc.html" style="padding: 0;">Privacy</a></span>
 <span>© 2026 Ferbert, Valencia, Spain</span>
 </div>
 </div>
@@ -230,8 +230,7 @@ class Component extends DCLogic {
           toggle: function () { var n = Object.assign({}, self.state.on); n[d[0]] = !n[d[0]]; self.setState({ on: n }); } };
       }),
       channels: [
-        { name: 'Email', handle: 'ferbertigo@gmail.com', href: 'mailto:ferbertigo@gmail.com' },
-        { name: 'GitHub', handle: 'ferbert-dev', href: 'https://github.com/ferbert-dev' }
+        { name: 'Email', handle: 'ferbertigo@gmail.com', href: 'mailto:ferbertigo@gmail.com' }
       ]
     });
   }

@@ -13,7 +13,6 @@ Facts the site may state, and limits on what it may claim. Source: the owner, th
 | Location | Valencia, Spain. Works remotely with companies across Europe |
 | Languages offered to clients | English, German, Spanish (stated on the contact page) |
 | Public email | ferbertigo@gmail.com |
-| GitHub | github.com/ferbert-dev |
 | Legal form | Not decided. See [open-data.md](open-data.md) |
 
 ## Offer

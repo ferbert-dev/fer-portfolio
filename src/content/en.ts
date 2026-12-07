@@ -55,7 +55,6 @@ export const en = {
       { href: '/#services', label: 'What we automate' },
       { href: '/contact', label: 'Contact' },
     ],
-    github: 'GitHub',
     impressum: 'Impressum',
     privacy: 'Privacy',
   },
@@ -498,7 +497,6 @@ export const en = {
       { name: 'WhatsApp', key: 'whatsapp' },
       { name: 'Telegram', key: 'telegram' },
       { name: 'X', key: 'x' },
-      { name: 'GitHub', key: 'github' },
     ],
     form: {
       label: 'Contact form',
