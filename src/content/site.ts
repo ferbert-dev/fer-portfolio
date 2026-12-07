@@ -22,6 +22,12 @@ export const site = {
   bookingUrl: null as string | null,
 
   /**
+   * Umami Cloud analytics (decision 24): cookieless page views and the custom events in
+   * docs/analytics.md. The website id is public (it is in every page). Set to null to switch off.
+   */
+  umami: { websiteId: '7b61741c-3926-4a44-8177-868523095cea', script: 'https://cloud.umami.is/script.js' } as { websiteId: string; script: string } | null,
+
+  /**
    * Show the Impressum (company details below) on the legal page, in the footer and
    * in the search data. Off until Ferbert is registered (decision 22); while off,
    * /legal is the privacy notice only.

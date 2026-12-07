@@ -6,7 +6,7 @@ import { PrimaryButton } from '@/components/ui/Button';
 import { Pill } from '@/components/ui/Controls';
 import { CheckList } from '@/components/ui/Lists';
 import { pad } from './format';
-import { tag } from '@/lib/analytics';
+import { tag, trackEvent } from '@/lib/analytics';
 
 type Pricing = Dictionary['home']['pricing'];
 
@@ -40,7 +40,7 @@ export function OfferCard({ offer: o, index, pricing, cta, contactHref }: { offe
         {o.recommended ? <PrimaryButton href={contactHref} label={cta} scramble={false} track={tag('cta_click', 'pricing', 'book-call')} /> : null}
         <span className="offer-price">{o.price} <span className="mono">{o.unit}</span></span>
         {fold ? (
-          <button type="button" className="mono offer-toggle" aria-label={`${pricing.details}: ${o.title}`} aria-expanded={open} aria-controls={moreId} onClick={() => setOpen((v) => !v)}>
+          <button type="button" className="mono offer-toggle" aria-label={`${pricing.details}: ${o.title}`} aria-expanded={open} aria-controls={moreId} onClick={() => { if (!open) trackEvent('offer_details', 'pricing', o.title); setOpen(!open); }}>
             {pricing.details}
             <span className="pm" aria-hidden="true">
               <svg width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M6 1v10M1 6h10" /></svg>

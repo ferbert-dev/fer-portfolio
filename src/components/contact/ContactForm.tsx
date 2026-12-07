@@ -1,12 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FocusEvent, type FormEvent } from 'react';
 import type { Dictionary } from '@/content';
 import { site } from '@/content';
 import { ArrowTile, SubmitButton } from '@/components/ui/Button';
 import { Field, ToggleChip } from '@/components/ui/Controls';
-import { trackEvent } from '@/lib/analytics';
+import { onLeave, trackEvent } from '@/lib/analytics';
 import { estimate } from '@/components/home/Calculator';
 
 type Props = { form: Dictionary['contact']['form']; sent: Dictionary['contact']['sent']; privacyHref: string };
@@ -57,6 +57,42 @@ export function ContactForm({ form, sent, privacyHref }: Props) {
     setFromEstimate(form.estimate.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? '')));
   }, [form.estimate]);
 
+  /*
+   * Form funnel (docs/analytics.md): form_start on the first field entered, form_field the first
+   * time each field is left filled in, form_error on a blocked send, form_abandon when the visitor
+   * leaves after starting without sending. Only field names are recorded, never what is typed.
+   */
+  const funnel = useRef({ started: false, sent: false, last: '', filled: new Set<string>() });
+  const fieldOf = (t: EventTarget) => (t as HTMLInputElement).name || ((t as Element).closest?.('.cf-topics') ? 'topics' : '');
+  const filled = (field: string) => {
+    const f = funnel.current;
+    if (!field || f.filled.has(field)) return;
+    f.filled.add(field);
+    trackEvent('form_field', 'contact', field);
+  };
+  const onFocus = (e: FocusEvent<HTMLFormElement>) => {
+    const field = fieldOf(e.target);
+    if (!field) return;
+    const f = funnel.current;
+    f.last = field;
+    if (!f.started) {
+      f.started = true;
+      trackEvent('form_start', 'contact', field);
+    }
+  };
+  const onBlur = (e: FocusEvent<HTMLFormElement>) => {
+    const t = e.target as EventTarget as HTMLInputElement;
+    if (t.name && t.value.trim() && t.tagName !== 'SELECT') filled(t.name);
+  };
+  useEffect(
+    () =>
+      onLeave(() => {
+        const f = funnel.current;
+        if (f.started && !f.sent) trackEvent('form_abandon', 'contact', f.last, { filled: f.filled.size });
+      }),
+    [],
+  );
+
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
@@ -74,12 +110,14 @@ export function ContactForm({ form, sent, privacyHref }: Props) {
     if (!input.message) next.message = form.errors.message;
     setErrors(next);
     if (Object.keys(next).length) {
+      trackEvent('form_error', 'contact', Object.keys(next).join(','));
       const first = Object.keys(next)[0];
       (e.currentTarget.querySelector(`[name="${first}"]`) as HTMLElement | null)?.focus();
       return;
     }
     const topics = form.topicList.filter((_, i) => on[i]);
     const href = mailtoHref(form, input, topics);
+    funnel.current.sent = true;
     // Topics only: never names, emails or message text.
     trackEvent('contact_submit', 'contact', topics.join(', '));
     setValues(input);
@@ -110,13 +148,13 @@ export function ContactForm({ form, sent, privacyHref }: Props) {
   const aria = (k: keyof Errors) => (errors[k] ? { 'aria-invalid': true, 'aria-describedby': `${k}-err` } : {});
 
   return (
-    <form id="contact-form" onSubmit={submit} noValidate aria-label={form.label} className="cform">
+    <form id="contact-form" onSubmit={submit} onFocus={onFocus} onBlur={onBlur} noValidate aria-label={form.label} className="cform">
       <div className="f2">
         <Field htmlFor="n" label={form.name} error={errors.name} errorId="name-err"><input className="inp" id="n" name="name" type="text" autoComplete="name" required defaultValue={values?.name} {...aria('name')} /></Field>
         <Field htmlFor="e" label={form.email} error={errors.email} errorId="email-err"><input className="inp" id="e" name="email" type="email" autoComplete="email" spellCheck={false} required defaultValue={values?.email} {...aria('email')} /></Field>
         <Field htmlFor="co" label={form.company}><input className="inp" id="co" name="company" type="text" autoComplete="organization" defaultValue={values?.company} /></Field>
         <Field htmlFor="sz" label={form.size}>
-          <select className="inp" id="sz" name="size" defaultValue={values?.size ?? form.sizeDefault}>
+          <select className="inp" id="sz" name="size" onChange={() => filled('size')} defaultValue={values?.size ?? form.sizeDefault}>
             {form.sizes.map((s) => <option key={s}>{s}</option>)}
           </select>
         </Field>
@@ -125,7 +163,7 @@ export function ContactForm({ form, sent, privacyHref }: Props) {
         <legend className="mono">{form.topics}</legend>
         <div className="cf-chips">
           {form.topicList.map((label, i) => (
-            <ToggleChip key={label} variant="topic" pressed={on[i]} onClick={() => setOn((v) => v.map((x, j) => (j === i ? !x : x)))}>{label}</ToggleChip>
+            <ToggleChip key={label} variant="topic" pressed={on[i]} onClick={() => { setOn((v) => v.map((x, j) => (j === i ? !x : x))); filled('topics'); }}>{label}</ToggleChip>
           ))}
         </div>
       </fieldset>

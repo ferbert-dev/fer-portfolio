@@ -1,9 +1,9 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import type { Dictionary, Locale } from '@/content';
 import { PrimaryButton } from '@/components/ui/Button';
-import { tag } from '@/lib/analytics';
+import { tag, trackEvent } from '@/lib/analytics';
 
 type Calc = Dictionary['home']['analysis']['calc'];
 
@@ -32,6 +32,9 @@ export function Calculator({ calc, locale, contactHref }: { calc: Calc; locale: 
   const [hoursText, setHours] = useState('10');
   const [share, setShare] = useState(50);
   const [costText, setCost] = useState('');
+  // calculator_use: which fields visitors change, each once per page view. Never the values.
+  const used = useRef(new Set<string>());
+  const use = (field: string) => { if (!used.current.has(field)) { used.current.add(field); trackEvent('calculator_use', 'analysis', field); } };
   const people = read(peopleText, 10000);
   const hours = read(hoursText, 168);
   const cost = read(costText, 10000);
@@ -50,20 +53,20 @@ export function Calculator({ calc, locale, contactHref }: { calc: Calc; locale: 
         <div className="calc-in">
           <div className="fld">
             <label className="mono" htmlFor={`${id}-p`}>{calc.people}</label>
-            <input className="inp" id={`${id}-p`} type="number" inputMode="numeric" min={1} max={10000} value={peopleText} onChange={(e) => setPeople(e.target.value)} />
+            <input className="inp" id={`${id}-p`} type="number" inputMode="numeric" min={1} max={10000} value={peopleText} onChange={(e) => { setPeople(e.target.value); use('people'); }} />
           </div>
           <div className="fld">
             <label className="mono" htmlFor={`${id}-h`}>{calc.hours}</label>
-            <input className="inp" id={`${id}-h`} type="number" inputMode="numeric" min={0} max={168} value={hoursText} onChange={(e) => setHours(e.target.value)} />
+            <input className="inp" id={`${id}-h`} type="number" inputMode="numeric" min={0} max={168} value={hoursText} onChange={(e) => { setHours(e.target.value); use('hours'); }} />
           </div>
           <div className="fld calc-share">
             <label className="mono" htmlFor={`${id}-s`}>{calc.share}<output htmlFor={`${id}-s`} className="c-tx num">{share} %</output></label>
-            <input className="calc-range" id={`${id}-s`} type="range" min={10} max={90} step={5} value={share} onChange={(e) => setShare(e.target.valueAsNumber)} />
+            <input className="calc-range" id={`${id}-s`} type="range" min={10} max={90} step={5} value={share} onChange={(e) => { setShare(e.target.valueAsNumber); use('share'); }} />
             <span className="sub fld-hint">{calc.shareHint}</span>
           </div>
           <div className="fld">
             <label className="mono" htmlFor={`${id}-c`}>{calc.cost}</label>
-            <input className="inp" id={`${id}-c`} type="number" inputMode="numeric" min={0} max={10000} placeholder={calc.costPlaceholder} value={costText} onChange={(e) => setCost(e.target.value)} />
+            <input className="inp" id={`${id}-c`} type="number" inputMode="numeric" min={0} max={10000} placeholder={calc.costPlaceholder} value={costText} onChange={(e) => { setCost(e.target.value); use('cost'); }} />
           </div>
         </div>
         <div className="calc-out" aria-live="polite">
