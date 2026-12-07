@@ -13,7 +13,7 @@
  */
 export const en = {
   meta: {
-    title: 'Ferbert — AI process analysis and agents',
+    title: 'Ferbert | AI process analysis and agents',
     description:
       'Ferbert analyses how your company works, shows which processes AI can take over and what that saves, then builds the agents that run them.',
   },
@@ -478,7 +478,7 @@ export const en = {
   },
 
   contact: {
-    metaTitle: 'Contact — Ferbert',
+    metaTitle: 'Contact | Ferbert',
     label: 'Contact',
     title: { before: 'Tell us what eats your ', mark: 'week', after: '.' },
     lead: 'Describe one process. We reply with where AI fits, what it would take, and whether it’s worth it. In English, German or Spanish.',
@@ -548,7 +548,7 @@ export const en = {
   },
 
   blog: {
-    metaTitle: 'Blog — Ferbert',
+    metaTitle: 'Blog | Ferbert',
     label: 'Blog',
     title: { before: 'What we learn building ', mark: 'agents', after: '.' },
     lead: 'Notes from real projects: RAG, automation, and the engineering that keeps agents running.',
@@ -575,10 +575,10 @@ export const en = {
   },
 
   legal: {
-    metaTitle: 'Impressum and privacy — Ferbert',
+    metaTitle: 'Impressum and privacy | Ferbert',
     title: { before: 'Impressum and ', mark: 'privacy', after: '.' },
     /** Used while the Impressum is hidden (site.showImpressum). */
-    privacyOnly: { metaTitle: 'Privacy — Ferbert', title: { before: 'Your data and ', mark: 'privacy', after: '.' } },
+    privacyOnly: { metaTitle: 'Privacy | Ferbert', title: { before: 'Your data and ', mark: 'privacy', after: '.' } },
     label: 'Legal',
     updated: 'Last updated 7 December 2026',
     toc: 'On this page',
