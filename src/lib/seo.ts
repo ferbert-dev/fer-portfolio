@@ -16,9 +16,10 @@ export function organizationJsonLd(description: string): string {
     logo: `${siteUrl}/icon.svg`,
     description,
     email: site.email,
-    address: { '@type': 'PostalAddress', addressLocality: 'Valencia', addressCountry: 'ES' },
+    telephone: site.phone,
+    address: { '@type': 'PostalAddress', addressLocality: site.company.city, addressCountry: site.company.countryCode },
     areaServed: 'Europe',
-    sameAs: [site.github, site.linkedin, site.x].filter(Boolean),
+    sameAs: [site.github, site.linkedin, site.x].flatMap((c) => (c ? [c.href] : [])),
   };
   // "<" is escaped so the copy can never close the script tag.
   return JSON.stringify(data).replace(/</g, '\\u003c');

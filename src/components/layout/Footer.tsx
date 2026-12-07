@@ -18,11 +18,11 @@ export function Footer({ locale, footer }: { locale: Locale; footer: Dictionary[
         </div>
         <div className="mono ftr-side">
           <span className="ftr-links">
-            <a className="navl ftr-link" href={site.github} {...tag('nav_click', 'footer', 'github')}>{footer.github}</a>
+            {site.github ? <a className="navl ftr-link" href={site.github.href} {...tag('nav_click', 'footer', 'github')}>{footer.github}</a> : null}
             <Link className="navl ftr-link" href={localeHref(locale, '/legal#impressum')} {...tag('nav_click', 'footer', 'impressum')}>{footer.impressum}</Link>
             <Link className="navl ftr-link" href={localeHref(locale, '/legal#privacy')} {...tag('nav_click', 'footer', 'privacy')}>{footer.privacy}</Link>
           </span>
-          <span>{footer.copyright}</span>
+          <span>© {new Date().getFullYear()} {site.name}, {site.company.city}, {site.company.country[locale]}</span>
         </div>
       </div>
     </footer>

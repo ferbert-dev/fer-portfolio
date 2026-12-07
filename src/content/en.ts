@@ -58,7 +58,6 @@ export const en = {
     github: 'GitHub',
     impressum: 'Impressum',
     privacy: 'Privacy',
-    copyright: '© 2026 Ferbert, Valencia, Spain',
   },
 
   home: {
@@ -137,6 +136,9 @@ export const en = {
       lead: 'Ask the shop assistant a question. Alongside the chat you see every step it takes before it answers: understanding, searching your help centre, checking your order database, following your rules.',
       inside: 'Inside the agent',
       waiting: 'Waiting for a question',
+      /** Shown in the empty chat until a question is picked; `below` only where the steps sit under the chat. */
+      empty: 'Pick a question below to start the demo.',
+      emptyBelow: 'Each step the agent takes appears under the chat.',
       answeredIn: 'Answered in 5.1 s',
       working: 'Working…',
       shop: 'Nordwind Shop support',
@@ -145,7 +147,7 @@ export const en = {
       greeting: 'Hi! I’m Nordwind’s assistant. Ask me about orders, returns or delivery.',
       thinking: 'Agent is thinking',
       choose: 'Choose a question',
-      hint: 'Pick a question above. This demo uses sample data.',
+      hint: 'This demo uses sample data.',
       steps: [
         { title: 'Message received', tag: 'Chat' },
         { title: 'Understand the question', tag: 'Language model' },
@@ -471,14 +473,14 @@ export const en = {
       missingUrl: '[BOOKING URL]',
     },
     other: 'Other ways to reach us',
-    /** A channel is shown only once its link is set in site.ts; handles in brackets are still open. */
+    /** Channel names. Links and handles are in site.ts; a channel without one is not shown. */
     channels: [
-      { name: 'Email', handle: 'ferbertigo@gmail.com', key: 'email' },
-      { name: 'LinkedIn', handle: '[LINKEDIN PAGE]', key: 'linkedin' },
-      { name: 'WhatsApp', handle: '[NUMBER]', key: 'whatsapp' },
-      { name: 'Telegram', handle: '[HANDLE]', key: 'telegram' },
-      { name: 'X', handle: '[HANDLE]', key: 'x' },
-      { name: 'GitHub', handle: 'ferbert-dev', key: 'github' },
+      { name: 'Email', key: 'email' },
+      { name: 'LinkedIn', key: 'linkedin' },
+      { name: 'WhatsApp', key: 'whatsapp' },
+      { name: 'Telegram', key: 'telegram' },
+      { name: 'X', key: 'x' },
+      { name: 'GitHub', key: 'github' },
     ],
     form: {
       label: 'Contact form',
@@ -518,7 +520,8 @@ export const en = {
     /** Shown after submit, once the visitor's email app has been asked to open. */
     sent: {
       title: 'Your email app should be open now.',
-      body: 'Your message is ready in a new email to ferbertigo@gmail.com. Send it from there and we’ll reply.',
+      /** {email} is replaced with site.email. */
+      body: 'Your message is ready in a new email to {email}. Send it from there and we’ll reply.',
       fallbackBefore: 'Nothing opened?',
       fallbackLink: 'Open the email again',
       fallbackAfter: 'or write to',
@@ -563,15 +566,16 @@ export const en = {
     toc: 'On this page',
     impressum: {
       title: 'Impressum',
-      rows: [
-        ['Company', '[LEGAL NAME, e.g. Ferbert S.L.]'],
-        ['Address', '[STREET, POSTCODE] Valencia, Spain'],
-        ['Represented by', 'Igor Ferbert'],
-        ['Email', 'ferbertigo@gmail.com'],
-        ['Phone', '[PHONE]'],
-        ['Commercial register', '[REGISTRO MERCANTIL, ENTRY]'],
-        ['VAT ID', '[ES NIF / VAT NUMBER]'],
-      ],
+      /** Row labels; the values come from site.ts. */
+      labels: {
+        company: 'Company',
+        address: 'Address',
+        representative: 'Represented by',
+        email: 'Email',
+        phone: 'Phone',
+        register: 'Commercial register',
+        vatId: 'VAT ID',
+      },
     },
     privacy: {
       title: 'Privacy notice',

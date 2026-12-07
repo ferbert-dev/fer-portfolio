@@ -16,4 +16,4 @@ export function getDictionary(locale: Locale = 'en'): Dictionary {
 }
 
 export { site, locales, defaultLocale } from './site';
-export type { Locale } from './site';
+export type { Channel, Locale } from './site';

@@ -83,7 +83,7 @@ export function ContactForm({ form, sent, privacyHref }: Props) {
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 5h14v10H3z M3 5l7 6 7-6" /></svg>
         </span>
         <h2 className="md">{sent.title}</h2>
-        <p className="sub">{sent.body}</p>
+        <p className="sub">{sent.body.replace('{email}', site.email)}</p>
         <p className="sub">
           {sent.fallbackBefore} <a href={mailto} className="c-tx">{sent.fallbackLink}</a> {sent.fallbackAfter}{' '}
           <a href={`mailto:${site.email}`} className="c-tx">{site.email}</a>.
@@ -102,7 +102,7 @@ export function ContactForm({ form, sent, privacyHref }: Props) {
     <form id="contact-form" onSubmit={submit} noValidate aria-label={form.label} className="cform">
       <div className="f2">
         <Field htmlFor="n" label={form.name} error={errors.name} errorId="name-err"><input className="inp" id="n" name="name" type="text" autoComplete="name" required defaultValue={values?.name} {...aria('name')} /></Field>
-        <Field htmlFor="e" label={form.email} error={errors.email} errorId="email-err"><input className="inp" id="e" name="email" type="email" autoComplete="email" required defaultValue={values?.email} {...aria('email')} /></Field>
+        <Field htmlFor="e" label={form.email} error={errors.email} errorId="email-err"><input className="inp" id="e" name="email" type="email" autoComplete="email" spellCheck={false} required defaultValue={values?.email} {...aria('email')} /></Field>
         <Field htmlFor="co" label={form.company}><input className="inp" id="co" name="company" type="text" autoComplete="organization" defaultValue={values?.company} /></Field>
         <Field htmlFor="sz" label={form.size}>
           <select className="inp" id="sz" name="size" defaultValue={values?.size ?? form.sizeDefault}>

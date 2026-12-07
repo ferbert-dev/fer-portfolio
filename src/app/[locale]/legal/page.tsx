@@ -15,6 +15,17 @@ export default async function LegalPage({ params }: PageProps<'/[locale]/legal'>
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const l = getDictionary(locale).legal;
+  const c = site.company;
+  const lb = l.impressum.labels;
+  const impressum: [string, string][] = [
+    [lb.company, c.legalName],
+    [lb.address, `${c.street} ${c.city}, ${c.country[locale]}`],
+    [lb.representative, c.representative],
+    [lb.email, site.email],
+    [lb.phone, site.phone],
+    [lb.register, c.register],
+    [lb.vatId, c.vatId],
+  ];
   const toc = [
     ['impressum', l.impressum.title],
     ['privacy', l.privacy.title],
@@ -42,7 +53,7 @@ export default async function LegalPage({ params }: PageProps<'/[locale]/legal'>
             <span className="mono">01</span>
             <h2 className="md">{l.impressum.title}</h2>
             <dl className="imp">
-              {l.impressum.rows.map(([k, v]) => (
+              {impressum.map(([k, v]) => (
                 <div key={k}>
                   <dt className="mono">{k}</dt>
                   <dd>{v}</dd>

@@ -1,5 +1,7 @@
 # Open data
 
+In the built site every value below is set in one file, `src/content/site.ts` (decision 20); the copy files only hold labels.
+
 Values only the owner can supply. In the designs they appear in `[SQUARE BRACKETS]`. Nothing here may be invented. Last checked against the design files on 2026-10-10.
 
 For each item the owner can give the value, or say "hide" to remove the element.
@@ -33,7 +35,7 @@ Already filled: email (ferbertigo@gmail.com) and GitHub (ferbert-dev). Channels 
 |---|---|---|
 | 12 | Legal company name and form | `[LEGAL NAME, e.g. Ferbert S.L.]` |
 | 13 | Street and postcode in Valencia | `[STREET, POSTCODE]` |
-| 14 | Phone | `[PHONE]` |
+| 14 | ~~Phone~~ | Done: +49 163 8731153 (2026-12-07) |
 | 15 | Commercial register entry | `[REGISTRO MERCANTIL, ENTRY]` |
 | 16 | VAT ID | `[ES NIF / VAT NUMBER]` |
 | 17 | How long enquiries are kept | `[RETENTION PERIOD]` |

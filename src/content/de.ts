@@ -85,8 +85,7 @@ export const de: Dictionary = {
     ],
     "github": "[DE] GitHub",
     "impressum": "[DE] Impressum",
-    "privacy": "[DE] Privacy",
-    "copyright": "[DE] © 2026 Ferbert, Valencia, Spain"
+    "privacy": "[DE] Privacy"
   },
   "home": {
     "hero": {
@@ -281,6 +280,8 @@ export const de: Dictionary = {
       "lead": "[DE] Ask the shop assistant a question. Alongside the chat you see every step it takes before it answers: understanding, searching your help centre, checking your order database, following your rules.",
       "inside": "[DE] Inside the agent",
       "waiting": "[DE] Waiting for a question",
+      "empty": "[DE] Pick a question below to start the demo.",
+      "emptyBelow": "[DE] Each step the agent takes appears under the chat.",
       "answeredIn": "[DE] Answered in 5.1 s",
       "working": "[DE] Working…",
       "shop": "[DE] Nordwind Shop support",
@@ -289,7 +290,7 @@ export const de: Dictionary = {
       "greeting": "[DE] Hi! I’m Nordwind’s assistant. Ask me about orders, returns or delivery.",
       "thinking": "[DE] Agent is thinking",
       "choose": "[DE] Choose a question",
-      "hint": "[DE] Pick a question above. This demo uses sample data.",
+      "hint": "[DE] This demo uses sample data.",
       "steps": [
         {
           "title": "[DE] Message received",
@@ -820,32 +821,26 @@ export const de: Dictionary = {
     "channels": [
       {
         "name": "[DE] Email",
-        "handle": "ferbertigo@gmail.com",
         "key": "email"
       },
       {
         "name": "[DE] LinkedIn",
-        "handle": "[LINKEDIN PAGE]",
         "key": "linkedin"
       },
       {
         "name": "[DE] WhatsApp",
-        "handle": "[NUMBER]",
         "key": "whatsapp"
       },
       {
         "name": "[DE] Telegram",
-        "handle": "[HANDLE]",
         "key": "telegram"
       },
       {
         "name": "[DE] X",
-        "handle": "[HANDLE]",
         "key": "x"
       },
       {
         "name": "[DE] GitHub",
-        "handle": "ferbert-dev",
         "key": "github"
       }
     ],
@@ -895,7 +890,7 @@ export const de: Dictionary = {
     },
     "sent": {
       "title": "[DE] Your email app should be open now.",
-      "body": "[DE] Your message is ready in a new email to ferbertigo@gmail.com. Send it from there and we’ll reply.",
+      "body": "[DE] Your message is ready in a new email to {email}. Send it from there and we’ll reply.",
       "fallbackBefore": "[DE] Nothing opened?",
       "fallbackLink": "[DE] Open the email again",
       "fallbackAfter": "[DE] or write to",
@@ -965,36 +960,15 @@ export const de: Dictionary = {
     "toc": "[DE] On this page",
     "impressum": {
       "title": "[DE] Impressum",
-      "rows": [
-        [
-          "[DE] Company",
-          "[LEGAL NAME, e.g. Ferbert S.L.]"
-        ],
-        [
-          "[DE] Address",
-          "[STREET, POSTCODE] Valencia, Spain"
-        ],
-        [
-          "[DE] Represented by",
-          "[DE] Igor Ferbert"
-        ],
-        [
-          "[DE] Email",
-          "[DE] ferbertigo@gmail.com"
-        ],
-        [
-          "[DE] Phone",
-          "[PHONE]"
-        ],
-        [
-          "[DE] Commercial register",
-          "[REGISTRO MERCANTIL, ENTRY]"
-        ],
-        [
-          "[DE] VAT ID",
-          "[ES NIF / VAT NUMBER]"
-        ]
-      ]
+      "labels": {
+        "company": "[DE] Company",
+        "address": "[DE] Address",
+        "representative": "[DE] Represented by",
+        "email": "[DE] Email",
+        "phone": "[DE] Phone",
+        "register": "[DE] Commercial register",
+        "vatId": "[DE] VAT ID"
+      }
     },
     "privacy": {
       "title": "[DE] Privacy notice",
