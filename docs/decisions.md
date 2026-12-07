@@ -4,6 +4,12 @@ Decisions made by the owner, Igor Ferbert. Dated 2026-10-10 unless noted. Decisi
 
 ## In force
 
+### 22. Impressum hidden until Ferbert is registered; privacy notice completed
+2026-12-07: the owner has no clients yet and will register as autónomo once the first ones come. Until then:
+- **Impressum hidden** behind one switch, `showImpressum` in `src/content/site.ts`. While off, `/legal` is the privacy notice only ("Your data and privacy."), the footer has no Impressum link, and the search data carries no phone or address. To show it, fill in the company details and set the switch to true. The canvas has the same switch as a Tweak on D-Legal, and a note beside the legal artboards.
+- **Privacy notice:** enquiries are kept for 12 months after the last contact and deleted on request at any time; agents run on AWS and Google Cloud (GCP) in EU regions; the hosting line names Vercel Inc. without a region; last updated 7 December 2026. The "draft for your lawyer" note and the line about a binding German version are off the page.
+- **Owner informed of the risk:** a site that offers services is generally expected to name its provider (Spain: LSSI art. 10; Germany: DDG § 5), even before the first client. Not legal advice.
+
 ### 21. Step 3 of the critique: live hero panel, example cards, savings estimate
 2026-12-07:
 - **Hero:** from 1024px the card is a live run panel beside the copy (every step, the running one tinted, the newest log line).

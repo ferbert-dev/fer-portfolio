@@ -970,15 +970,21 @@ export const de: Dictionary = {
   },
   "legal": {
     "metaTitle": "[DE] Impressum and privacy — Ferbert",
-    "label": "[DE] Legal",
     "title": {
       "before": "[DE] Impressum and ",
       "mark": "privacy",
       "after": "."
     },
-    "updated": "[DE] Last updated [DATE]",
-    "binding": "[DE] The German version of this page is the legally binding one for clients in Germany.",
-    "draft": "[DE] Draft structure for your lawyer to complete. Not legal advice.",
+    "privacyOnly": {
+      "metaTitle": "[DE] Privacy — Ferbert",
+      "title": {
+        "before": "[DE] Your data and ",
+        "mark": "privacy",
+        "after": "."
+      }
+    },
+    "label": "[DE] Legal",
+    "updated": "[DE] Last updated 7 December 2026",
     "toc": "[DE] On this page",
     "impressum": {
       "title": "[DE] Impressum",
@@ -995,15 +1001,15 @@ export const de: Dictionary = {
     "privacy": {
       "title": "[DE] Privacy notice",
       "paragraphs": [
-        "[DE] We only collect what we need to answer you and run this website. When you write to us through the contact form, we use your name, email, company and message to reply. We keep enquiries for [RETENTION PERIOD] and never sell or share them for advertising.",
-        "[DE] This website is hosted by Vercel Inc. ([REGION]). To learn which pages are useful, we use Vercel Web Analytics. It sets no cookies and does not identify you: visits are counted with a hash of the request that is discarded after 24 hours, and we only see totals such as page views, the referring website, country, browser and device type. We do not record names, email addresses or anything you type."
+        "[DE] We only collect what we need to answer you and run this website. When you write to us through the contact form, we use your name, email, company and message to reply. We keep enquiries for 12 months after our last contact, and never sell or share them for advertising. You can withdraw your consent and ask us to delete your data at any time.",
+        "[DE] This website is hosted by Vercel Inc. To learn which pages are useful, we use Vercel Web Analytics. It sets no cookies and does not identify you: visits are counted with a hash of the request that is discarded after 24 hours, and we only see totals such as page views, the referring website, country, browser and device type. We do not record names, email addresses or anything you type."
       ]
     },
     "ai": {
       "title": "[DE] How our agents use data",
       "items": [
         "[DE] Client data is processed only under a signed data processing agreement (AVV / DPA).",
-        "[DE] Agents run on EU-hosted infrastructure and EU-region AI models: [PROVIDERS AND REGIONS].",
+        "[DE] Agents run on Amazon Web Services (AWS) and Google Cloud (GCP), in EU regions, with EU-region AI models.",
         "[DE] Client data is not used to train AI models.",
         "[DE] Every agent action is logged; clients can review and export the logs."
       ]

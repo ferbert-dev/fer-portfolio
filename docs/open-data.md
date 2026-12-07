@@ -31,6 +31,8 @@ Already filled: email (ferbertigo@gmail.com) and GitHub (ferbert-dev). Channels 
 
 ## Impressum and privacy
 
+The Impressum (rows 12–16) is hidden on the site until Ferbert is registered (decision 22); fill these in, then set `showImpressum: true` in `src/content/site.ts`.
+
 | # | Needed | Placeholder |
 |---|---|---|
 | 12 | Legal company name and form | `[LEGAL NAME, e.g. Ferbert S.L.]` |
@@ -38,15 +40,15 @@ Already filled: email (ferbertigo@gmail.com) and GitHub (ferbert-dev). Channels 
 | 14 | ~~Phone~~ | Done: +49 163 8731153 (2026-12-07) |
 | 15 | Commercial register entry | `[REGISTRO MERCANTIL, ENTRY]` |
 | 16 | VAT ID | `[ES NIF / VAT NUMBER]` |
-| 17 | How long enquiries are kept | `[RETENTION PERIOD]` |
-| 18 | Analytics used, or none | `[ANALYTICS…]` |
-| 19 | AI providers and regions used for client work | `[PROVIDERS AND REGIONS]` |
-| 20 | Hosting region (provider is Vercel; analytics is Vercel Web Analytics, see docs/analytics.md) | `[REGION]` |
-| 21 | Date of last update | `[DATE]` |
+| 17 | ~~How long enquiries are kept~~ | Done: 12 months after the last contact; deletion on request at any time (2026-12-07) |
+| 18 | ~~Analytics used, or none~~ | Done: Vercel Web Analytics, see docs/analytics.md |
+| 19 | ~~AI providers and regions used for client work~~ | Done: AWS and Google Cloud (GCP), EU regions (2026-12-07) |
+| 20 | ~~Hosting region~~ | Dropped: the notice names Vercel Inc. without a region |
+| 21 | ~~Date of last update~~ | Done: 7 December 2026 |
 
 Already filled: represented by Igor Ferbert; contact and privacy email ferbertigo@gmail.com.
 
-The legal texts are a structure for a lawyer to complete. They are not legal advice.
+The legal texts were drafted without a lawyer and are not legal advice. The "draft" note and the line about the binding German version were taken off the page on 2026-12-07 (decision 22).
 
 ## Blog
 

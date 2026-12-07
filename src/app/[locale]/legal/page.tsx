@@ -8,7 +8,8 @@ import { Page, PageHeader } from '@/components/ui/Layout';
 export async function generateMetadata({ params }: PageProps<'/[locale]/legal'>): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return { title: getDictionary(locale).legal.metaTitle, alternates: { canonical: localeHref(locale, '/legal') } };
+  const l = getDictionary(locale).legal;
+  return { title: site.showImpressum ? l.metaTitle : l.privacyOnly.metaTitle, alternates: { canonical: localeHref(locale, '/legal') } };
 }
 
 export default async function LegalPage({ params }: PageProps<'/[locale]/legal'>) {
@@ -26,19 +27,19 @@ export default async function LegalPage({ params }: PageProps<'/[locale]/legal'>
     [lb.register, c.register],
     [lb.vatId, c.vatId],
   ];
+  // While the Impressum is switched off (site.showImpressum), this is the privacy notice only.
   const toc = [
-    ['impressum', l.impressum.title],
+    ...(site.showImpressum ? [['impressum', l.impressum.title]] : []),
     ['privacy', l.privacy.title],
     ['ai', l.ai.title],
     ['rights', l.rights.title],
   ];
+  const num = (id: string) => String(toc.findIndex(([t]) => t === id) + 1).padStart(2, '0');
   return (
     <Page>
-      <PageHeader label={l.label} title={l.title} size="lg">
+      <PageHeader label={l.label} title={site.showImpressum ? l.title : l.privacyOnly.title} size="lg">
         <div className="legal-meta">
           <span className="mono">{l.updated}</span>
-          <p className="sub">{l.binding}</p>
-          <p className="mono draft">{l.draft}</p>
         </div>
       </PageHeader>
       <div className="lg-grid">
@@ -49,25 +50,27 @@ export default async function LegalPage({ params }: PageProps<'/[locale]/legal'>
           ))}
         </nav>
         <article className="art">
-          <section className="blk" id="impressum">
-            <span className="mono">01</span>
-            <h2 className="md">{l.impressum.title}</h2>
-            <dl className="imp">
-              {impressum.map(([k, v]) => (
-                <div key={k}>
-                  <dt className="mono">{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
+          {site.showImpressum ? (
+            <section className="blk" id="impressum">
+              <span className="mono">{num('impressum')}</span>
+              <h2 className="md">{l.impressum.title}</h2>
+              <dl className="imp">
+                {impressum.map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="mono">{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          ) : null}
           <section className="blk" id="privacy">
-            <span className="mono">02</span>
+            <span className="mono">{num('privacy')}</span>
             <h2 className="md">{l.privacy.title}</h2>
             {l.privacy.paragraphs.map((p) => <p key={p}>{p}</p>)}
           </section>
           <section className="blk" id="ai">
-            <span className="mono">03</span>
+            <span className="mono">{num('ai')}</span>
             <h2 className="md">{l.ai.title}</h2>
             <ul className="chk">
               {l.ai.items.map((it) => (
@@ -81,7 +84,7 @@ export default async function LegalPage({ params }: PageProps<'/[locale]/legal'>
             </ul>
           </section>
           <section className="blk" id="rights">
-            <span className="mono">04</span>
+            <span className="mono">{num('rights')}</span>
             <h2 className="md">{l.rights.title}</h2>
             <p>{l.rights.before}<a href={`mailto:${site.email}`} className="c-tx">{site.email}</a>{l.rights.after}</p>
           </section>

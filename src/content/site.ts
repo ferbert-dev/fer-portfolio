@@ -21,6 +21,13 @@ export const site = {
   /** Booking page for the free call. While null, "Book a free call" leads to the contact form. */
   bookingUrl: null as string | null,
 
+  /**
+   * Show the Impressum (company details below) on the legal page, in the footer and
+   * in the search data. Off until Ferbert is registered (decision 22); while off,
+   * /legal is the privacy notice only.
+   */
+  showImpressum: false,
+
   /** Company details for the Impressum and for search engines. */
   company: {
     legalName: '[LEGAL NAME, e.g. Ferbert S.L.]',
