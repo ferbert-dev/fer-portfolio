@@ -965,6 +965,7 @@ export const de: Dictionary = {
   },
   "legal": {
     "metaTitle": "[DE] Impressum and privacy | Ferbert",
+    "metaDescription": "[DE] We only collect what we need to answer you and run this website.",
     "title": {
       "before": "[DE] Impressum and ",
       "mark": "privacy",

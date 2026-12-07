@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getDictionary } from '@/content';
 import { isLocale, localeHref } from '@/lib/i18n';
-import { organizationJsonLd } from '@/lib/seo';
+import { organizationJsonLd, pageMetadata } from '@/lib/seo';
 import { Hero } from '@/components/home/Hero';
 import { ToolMarquee } from '@/components/home/ToolMarquee';
 import { Workflow } from '@/components/home/Workflow';
@@ -21,7 +21,8 @@ import { Closing } from '@/components/home/Closing';
 export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return { alternates: { canonical: localeHref(locale, '/') } };
+  const t = getDictionary(locale);
+  return pageMetadata({ title: t.meta.title, description: t.meta.description, url: localeHref(locale, '/') });
 }
 
 export default async function HomePage({ params }: PageProps<'/[locale]'>) {

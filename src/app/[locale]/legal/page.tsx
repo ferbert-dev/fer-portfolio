@@ -4,12 +4,13 @@ import { getDictionary, site } from '@/content';
 import { isLocale, localeHref } from '@/lib/i18n';
 import { ArrowTile } from '@/components/ui/Button';
 import { Page, PageHeader } from '@/components/ui/Layout';
+import { pageMetadata } from '@/lib/seo';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/legal'>): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const l = getDictionary(locale).legal;
-  return { title: site.showImpressum ? l.metaTitle : l.privacyOnly.metaTitle, alternates: { canonical: localeHref(locale, '/legal') } };
+  return pageMetadata({ title: site.showImpressum ? l.metaTitle : l.privacyOnly.metaTitle, description: l.metaDescription, url: localeHref(locale, '/legal') });
 }
 
 export default async function LegalPage({ params }: PageProps<'/[locale]/legal'>) {
