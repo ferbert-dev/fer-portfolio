@@ -4,6 +4,12 @@ Decisions made by the owner, Igor Ferbert. Dated 2026-10-10 unless noted. Decisi
 
 ## In force
 
+### 21. Step 3 of the critique: live hero panel, example cards, savings estimate
+2026-12-07:
+- **Hero:** from 1024px the card is a live run panel beside the copy (every step, the running one tinted, the newest log line).
+- **How we work:** the two decorative tiles are replaced by a small example above each step, built from the sample report and workflow already on the page.
+- **Savings estimate** under the sample report: on the visitor's own numbers, including the share an agent could take over (their guess; we state no typical share). 46 working weeks a year. "Send these numbers" carries the estimate into the contact message.
+
 ### 20. Readability round and company facts in one file
 2026-12-07, after a usability review of the live site (axe: 0 issues on 4 pages, phone and desktop, both themes):
 - **Labels:** the mono labels are 12px at every width (they were 11px above 900px).

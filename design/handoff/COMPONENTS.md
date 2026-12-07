@@ -90,6 +90,7 @@ Two looks are kept as drawn and chosen by a prop: the primary button's arrow (`i
 - The mini card mirrors the invoice workflow state (`home.workflow.short`) and lights its five steps in lime as they finish.
 - The mini card has its own small Pause / Play control (`PlayPauseButton`, `.ctl-sm`). It pauses the shared loop, so the workflow section pauses too, and the live dot stops blinking (WCAG 2.2.2).
 - Loader: see DESIGN.md §4. It is `aria-hidden`; the hero content is in the DOM underneath.
+- From 1024px the card becomes a live run panel beside the copy (`.hero-low`, `.hero-copy`): every step with its full title and kind (`home.workflow.nodes[].title` / `.kind`), the running step tinted (`--acc-tint`), and the newest run-log line below. Width `clamp(420px, 38vw, 520px)`. Below 1024px it stays the compact card with short step names.
 
 ### ToolMarquee (client)
 - Content: `home.tools`. Two copies of the list; the second is `aria-hidden`.
@@ -106,6 +107,13 @@ Two looks are kept as drawn and chosen by a prop: the primary button's arrow (`i
 - Bars: "today" in `--bar`, "with agents" in `--acc-tx`, widths relative to the largest value (38 h = 100%), at least 3%. Bars grow in on reveal.
 - Potential pill: High = lime border and text, Medium = `--warn-*`, Low = neutral.
 - Phone: each row becomes a 2-column grid (name | pill, then bars across); the `thead` hides and `phoneKey` shows instead.
+
+### Calculator (client, under the sample report)
+- Content: `home.analysis.calc`. "Estimate your own numbers": people, hours each per week, the share an agent could take over (range 10–90 %, step 5, the visitor's guess) and an optional cost per hour in euros.
+- Results (`aria-live="polite"`): hours a week back = people × hours × share, rounded; hours a year = that × 46 working weeks; with a cost, the yearly value in euros. Numbers use `Intl.NumberFormat`.
+- Fields keep the text as typed, so they can be cleared and retyped; an empty field counts as 0. Limits: people 10,000, hours 168, cost 10,000.
+- "Send these numbers" opens `/contact?people=…&hours=…&share=…`; the contact form writes the estimate (`contact.form.estimate`) into the message. Invalid or missing values leave the message empty.
+- Inputs and results side by side from about 900px; below that the results move under the inputs, and on phones the fields stack.
 
 ### SupportAgentDemo (client)
 - Content: `home.agent`.
@@ -126,7 +134,8 @@ Two looks are kept as drawn and chosen by a prop: the primary button's arrow (`i
 - Service rows with a demo link scroll to that demo; "Integrations and software" has no link.
 - Cadence line: each value stays on one line and the slash stays with the value before it.
 - Phone: service rows hide their tags (they repeat the sentence above them).
-- Short desktop windows (≤820px tall): "How we work" shows its four steps in one row, without the two decorative tiles.
+- "How we work": each step has a small example card above it (`.how-art`, 132px, `aria-hidden`): the call ("Ferbert + You"), the first row of the sample report, three run-log lines as a test run, and the invoice agent running after launch. All built from the sample report and workflow, so nothing new is claimed. Labels: `home.how.artefacts`. Phones show the steps without the cards.
+- Short desktop windows (≤820px tall): the cards are 116px tall, so the four steps still fit one window.
 
 ### Pricing
 - Content: `home.pricing`. Three cards; the first is `recommended`, carries the "Recommended" pill, the inverted theme and the only button. Card heading reserves 3.6em so prices line up; German may need more.

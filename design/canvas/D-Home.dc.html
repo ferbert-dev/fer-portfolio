@@ -68,8 +68,50 @@ body{margin:0}
 .faq[open] .pm{transform:rotate(45deg);background:var(--acc);color:var(--on-acc)}
 .wf-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 24px}
+.how-art{box-sizing:border-box;height:132px;margin-bottom:10px;padding:14px;border-radius:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;overflow:hidden}
+.how-pair{display:flex;align-items:center;gap:12px;color:var(--sub)}
+.how-logo,.how-you{width:52px;height:52px;border-radius:10px;display:grid;place-items:center}
+.how-logo{background:var(--inv);color:var(--on-inv)}
+.how-you{border:1px dashed var(--ln4);color:var(--tx)}
+.how-rep{display:flex;flex-direction:column;gap:6px}
+.how-rep-name{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px;font-size:14px}
+.how-bar-row{display:flex;align-items:center;gap:8px}
+.how-log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;text-transform:none;letter-spacing:0;color:var(--log)}
+.how-log>li{display:flex;align-items:center;gap:8px;min-width:0}
+.how-log>li>span:last-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.how-chk{flex:0 0 16px;height:16px;border-radius:50%;background:var(--acc);display:grid;place-items:center;stroke:var(--on-acc)}
+.how-run{display:flex;flex-direction:column;gap:8px}
+.how-run-name{display:flex;align-items:center;gap:8px}
+.how-run-log{text-transform:none;letter-spacing:0;color:var(--log);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fld{display:flex;flex-direction:column;gap:8px;min-width:0}
+.inp{box-sizing:border-box;width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--ctl-bd);border-radius:10px;background:var(--p2);color:var(--tx);font:inherit;font-size:15px;transition:border-color .2s}
+.inp:hover{border-color:var(--acc-tx)}
+.inp:focus{outline:none;border-color:var(--acc-tx);box-shadow:0 0 0 3px var(--acc-tint)}
+.inp::placeholder{color:var(--mut)}
+.calc{margin-top:48px;padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:28px}
+.calc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 32px}
+.calc-body{display:flex;flex-wrap:wrap;gap:32px 48px;align-items:stretch}
+.calc-in{flex:3 1 460px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;align-content:start}
+.calc-share{grid-column:1/-1}
+.calc-range{width:100%;min-height:44px;margin:0;accent-color:var(--acc-tx);cursor:pointer}
+.calc-out{flex:2 1 300px;min-width:0;display:flex;flex-direction:column;gap:12px;padding-left:32px;border-left:1px solid var(--ln)}
+.calc-big{font-size:clamp(44px,5vw,72px);line-height:1;letter-spacing:-.04em}
+.hc-long,.hc-kind,.hc-log{display:none}
+@media (min-width:1024px){
+.hero-low{flex-direction:row!important;justify-content:space-between;align-items:flex-end;gap:28px 48px!important}
+.hero-copy{align-self:flex-start;flex:1 1 380px;min-width:0}
+.hero-card{flex:0 1 clamp(420px,38vw,520px);width:auto!important;margin-top:0!important;display:block!important}
+.hc-main{padding:14px 16px!important;gap:12px!important;border-bottom:1px solid var(--ln)}
+.hc-text,.hc-short{display:none!important}
+.hc-long,.hc-kind{display:inline}
+.hc-steps{flex:none!important;padding:8px!important;gap:2px!important;border-left:0!important}
+.hc-steps>li{min-height:34px;padding:0 8px;gap:10px!important;border-radius:8px;font-family:'Geist',system-ui,sans-serif;font-size:14px;font-weight:400;letter-spacing:-.01em;text-transform:none;transition:color .3s,background .3s!important}
+.hc-steps>li[data-state="active"]{background:var(--acc-tint)}
+.hc-kind{margin-left:auto;font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.hc-log{display:flex;gap:12px;padding:12px 16px;border-top:1px solid var(--ln);font-size:12px;letter-spacing:0;text-transform:none;color:var(--log);white-space:nowrap;overflow:hidden}
+.hc-log>span:last-child{overflow:hidden;text-overflow:ellipsis}
+}
 .ag-steps{min-height:800px;box-sizing:border-box}
-.tile{aspect-ratio:1.3;border-radius:20px;border:1px solid var(--ln);background-color:var(--p1);background-image:repeating-radial-gradient(circle at 18% 118%,transparent 0,transparent 9px,var(--ring) 9px,var(--ring) 10px);display:grid;place-items:center}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes bub{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes dots{0%,80%,100%{opacity:.25}40%{opacity:1}}
@@ -90,13 +132,14 @@ body{margin:0}
 .wf-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .hero{min-height:0!important}
 .hero-card{margin-top:12px!important}
-.wf-link,.nav-links,.rail,.how-x,.th-seg{display:none!important}
+.wf-link,.nav-links,.rail,.th-seg{display:none!important}
 .th-one{display:inline-flex!important}
 .lang,.cta-l,.hdr-cta{display:none!important}
 .menu-btn{display:inline-flex!important}
 .cta-s{display:inline!important}
 .svc{grid-template-columns:48px minmax(0,1fr);padding:28px 0 32px}.svc>div{grid-column:1/-1}
 .how{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+.calc-out{padding-left:0;padding-top:24px;border-left:0;border-top:1px solid var(--ln)}
 }
 @media (min-width:561px) and (max-width:1023px){
 .kb{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto 1fr;align-items:start}
@@ -145,6 +188,9 @@ body{margin:0}
 .kb>:nth-child(1){order:0}.kb>:nth-child(3){order:1}.kb>:nth-child(2){order:2}
 .tc{min-height:0!important}
 .how{grid-template-columns:minmax(0,1fr);gap:36px}
+.how-art{display:none!important}
+.calc{margin-top:36px}
+.calc-in{grid-template-columns:minmax(0,1fr)}
 .co-p{font-size:21px}
 .svc{padding:22px 0 26px}
 .svc-tags{display:none!important}
@@ -223,24 +269,29 @@ h1.pre:has(.wd),h2.pre:has(.wd),h3.pre:has(.wd){opacity:1;filter:none;transform:
 <span aria-hidden="true" style="display: flex; gap: 5px;"><span style="width: 5px; height: 5px; border-radius: 50%; background: var(--ln4);"></span><span style="width: 5px; height: 5px; border-radius: 50%; background: var(--ln4);"></span><span style="width: 5px; height: 5px; border-radius: 50%; background: var(--tx);"></span></span>
 </div>
 <h1 class="xl" data-rv aria-label="Find the work AI should do. Then let agents do it." style="max-width: 15.5ch;"><span class="wd" style="--words: 11;"><span class="w"><span style="--i: 0;">Find</span></span> <span class="w"><span style="--i: 1;">the</span></span> <span class="w"><span style="--i: 2;">work</span></span> <span class="w"><span style="--i: 3;">AI</span></span> <span class="w"><span style="--i: 4;">should</span></span> <span class="w"><span style="--i: 5;">do.</span></span> <span class="w"><span style="--i: 6;">Then</span></span> <span class="w"><span style="--i: 7;">let</span></span> <span class="w"><span style="--i: 8;"><span class="mk">agents</span></span></span> <span class="w"><span style="--i: 9;">do</span></span> <span class="w"><span style="--i: 10;">it.</span></span></span></h1>
+<div class="hero-low" style="flex: 1; display: flex; flex-direction: column; gap: 28px;">
+<div class="hero-copy" style="display: flex; flex-direction: column; gap: 28px;">
 <p class="sub" data-rv style="--dl: .95s; margin: 0; max-width: 50ch; font-size: 17px;">Ferbert analyses how your company works, shows you which processes AI can take over and what that saves, then builds the agents that run them.</p>
 <div data-rv style="--dl: 1.15s; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 36px;">
 <a href="D-Contact.dc.html" class="btn" aria-label="Book a free call"><span class="btn-l" data-scr>Book a free call</span><span class="btn-t" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M3 1h2v2H3zM5 3h2v2H5zM7 5h2v2H7zM9 6h2v2H9zM5 9h2v2H5zM3 11h2v2H3zM7 7h2v2H7z"></path></svg></span></a>
 <a href="#demos" class="btn-o">Watch an agent think</a>
 </div>
 <p class="mono" data-rv style="--dl: 1.3s; margin: -14px 0 0;">Free · 30 minutes · An honest view of what is worth automating</p>
+</div>
 
 <div class="hero-card" data-rv style="--dl: 1.55s; margin-top: auto; align-self: flex-end; width: min(100%, 440px); display: flex; border: 1px solid var(--ln2); border-radius: 16px; background: var(--card); backdrop-filter: blur(8px); overflow: hidden; box-shadow: var(--sh2);">
-<div style="flex: 1; min-width: 0; padding: 16px; display: flex; flex-direction: column; gap: 18px;">
+<div class="hc-main" style="flex: 1; min-width: 0; padding: 16px; display: flex; flex-direction: column; gap: 18px;">
 <span style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span style="display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; letter-spacing: -0.03em;"><svg width="11" height="11" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M1 1h4v4H1zM1 9h4v4H1zM9 5h4v4H9z"></path></svg>ferbert</span><button type="button" class="mono qb ctl-sm" onClick="{{togglePause}}" aria-pressed="{{pausedStr}}"><sc-if value="{{paused}}" hint-placeholder-val="{{false}}"><svg width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M2 1v8l7-4z"></path></svg></sc-if><sc-if value="{{running}}" hint-placeholder-val="{{true}}"><svg width="10" height="10" fill="currentColor" aria-hidden="true"><rect x="1.5" y="1" width="2.6" height="8"></rect><rect x="6" y="1" width="2.6" height="8"></rect></svg></sc-if>{{pauseLabel}}</button></span>
-<span class="mono" style="color: var(--tx); line-height: 1.5;">An automation company that starts with an analysis, not a guess.</span>
+<span class="mono hc-text" style="color: var(--tx); line-height: 1.5;">An automation company that starts with an analysis, not a guess.</span>
 <span class="mono" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;"><span class="nw" style="display: inline-flex; align-items: center; gap: 8px;"><span class="{{liveCls}}" style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc-tx);"></span>Invoice intake ·</span><span class="nw">{{wfShort}}</span></span>
 </div>
-<ol aria-hidden="true" style="list-style: none; margin: 0; padding: 14px; flex: 0 0 150px; border-left: 1px solid var(--ln); display: flex; flex-direction: column; justify-content: space-between; gap: 6px;">
+<ol class="hc-steps" aria-hidden="true" style="list-style: none; margin: 0; padding: 14px; flex: 0 0 150px; border-left: 1px solid var(--ln); display: flex; flex-direction: column; justify-content: space-between; gap: 6px;">
 <sc-for list="{{nodes}}" as="n" hint-placeholder-count="5">
-<li class="mono" style="display: flex; align-items: center; gap: 8px; color: {{n.miniColor}}; transition: color .3s;"><span style="flex: 0 0 8px; height: 8px; border-radius: 2px; background: {{n.miniDot}}; transition: background .3s;"></span>{{n.short}}</li>
+<li class="mono" data-state="{{n.state}}" style="display: flex; align-items: center; gap: 8px; color: {{n.miniColor}}; transition: color .3s;"><span style="flex: 0 0 8px; height: 8px; border-radius: 2px; background: {{n.miniDot}}; transition: background .3s;"></span><span class="hc-short">{{n.short}}</span><span class="hc-long">{{n.title}}</span><span class="hc-kind">{{n.kind}}</span></li>
 </sc-for>
 </ol>
+<div class="mono hc-log" aria-hidden="true"><span style="color: var(--mut);">{{heroLogT}}</span><span>{{heroLogMsg}}</span></div>
+</div>
 </div>
 </div>
 
@@ -349,6 +400,24 @@ h1.pre:has(.wd),h2.pre:has(.wd),h3.pre:has(.wd){opacity:1;filter:none;transform:
 </table>
 </div>
 </figure>
+</div>
+<div class="panel lift calc" data-rv>
+<div class="calc-head"><h3 class="md">Estimate your own numbers.</h3><p class="sub" style="margin: 0; max-width: 44ch;">Rough numbers are enough. The analysis measures the real ones.</p></div>
+<div class="calc-body">
+<div class="calc-in">
+<div class="fld"><label class="mono" for="calc-p">People doing this work</label><input class="inp" id="calc-p" type="number" inputmode="numeric" min="1" max="10000" value="{{calcPeople}}" onChange="{{setCalcPeople}}"></div>
+<div class="fld"><label class="mono" for="calc-h">Hours each, per week</label><input class="inp" id="calc-h" type="number" inputmode="numeric" min="0" max="168" value="{{calcHours}}" onChange="{{setCalcHours}}"></div>
+<div class="fld calc-share"><label class="mono" for="calc-s" style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px;">Share an agent could take over<output for="calc-s" style="color: var(--tx); font-variant-numeric: tabular-nums;">{{calcShare}} %</output></label><input class="calc-range" id="calc-s" type="range" min="10" max="90" step="5" value="{{calcShare}}" onChange="{{setCalcShare}}"><span class="sub" style="font-size: 13px;">Your guess. The analysis measures it per process.</span></div>
+<div class="fld"><label class="mono" for="calc-c">Cost per hour in euros (optional)</label><input class="inp" id="calc-c" type="number" inputmode="numeric" min="0" max="10000" placeholder="e.g. 40" value="{{calcCost}}" onChange="{{setCalcCost}}"></div>
+</div>
+<div class="calc-out" aria-live="polite">
+<div class="calc-big"><span style="font-variant-numeric: tabular-nums;">{{calcWeekly}}</span> <span class="sub" style="font-size: 17px; letter-spacing: -0.01em;">hours a week back</span></div>
+<div style="font-size: 17px;"><span style="font-size: 26px; letter-spacing: -0.03em; color: var(--tx); font-variant-numeric: tabular-nums;">{{calcYearly}}</span> hours a year</div>
+<sc-if value="{{calcHasMoney}}" hint-placeholder-val="{{false}}"><div style="font-size: 17px;"><span style="font-size: 26px; letter-spacing: -0.03em; color: var(--acc-tx); font-variant-numeric: tabular-nums;">{{calcMoney}}</span> a year in working time</div></sc-if>
+<p class="mono" style="margin: 4px 0 8px;">Over 46 working weeks. An estimate, not a promise.</p>
+<a href="D-Contact.dc.html" class="btn" aria-label="Send these numbers" style="align-self: flex-start;"><span class="btn-l">Send these numbers</span><span class="btn-t" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M3 1h2v2H3zM5 3h2v2H5zM7 5h2v2H7zM9 6h2v2H9zM5 9h2v2H5zM3 11h2v2H3zM7 7h2v2H7z"></path></svg></span></a>
+</div>
+</div>
 </div>
 </section>
 
@@ -514,14 +583,10 @@ h1.pre:has(.wd),h2.pre:has(.wd),h3.pre:has(.wd){opacity:1;filter:none;transform:
 <p class="sub" data-rv style="--dl: .35s; margin: 0; max-width: 38ch;">A free first call. A process analysis in one week. Then your first agent, tested on your real cases before it goes live.</p>
 </div>
 <ol class="how">
-<li data-rv style="display: flex; flex-direction: column; gap: 14px;"><span class="mono">01.</span><h3 class="md">Free call.</h3><p class="sub" style="margin: 0; max-width: 30ch;">We learn how your team works and where time goes.</p></li>
-<li class="how-x" aria-hidden="true" data-rv style="--dl: .08s;"><div class="tile"><svg width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 5v24M5 17h24M9 9l16 16M25 9L9 25"></path></svg></div></li>
-<li data-rv style="--dl: .16s; display: flex; flex-direction: column; gap: 14px;"><span class="mono">02.</span><h3 class="md">Process analysis.</h3><p class="sub" style="margin: 0; max-width: 30ch;">Each process measured in hours, with a clear list of what to automate.</p></li>
-<li class="how-x" aria-hidden="true"></li>
-<li class="how-x" aria-hidden="true"></li>
-<li data-rv style="display: flex; flex-direction: column; gap: 14px;"><span class="mono">03.</span><h3 class="md">Build.</h3><p class="sub" style="margin: 0; max-width: 30ch;">We build the first agents, test them on your real cases, and train your team.</p></li>
-<li class="how-x" aria-hidden="true" data-rv style="--dl: .08s;"><div class="tile"><svg width="38" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l8 12 8-12 8 12 8-12"></path></svg></div></li>
-<li data-rv style="--dl: .16s; display: flex; flex-direction: column; gap: 14px;"><span class="mono">04.</span><h3 class="md">Run and improve.</h3><p class="sub" style="margin: 0; max-width: 30ch;">Monitoring, cost tracking and monthly improvements.</p></li>
+<li data-rv style="--dl: 0s; display: flex; flex-direction: column; gap: 14px;"><div class="panel how-art" aria-hidden="true"><span class="mono">Free call · 30 min · Video</span><div class="how-pair"><span class="how-logo"><svg width="16" height="16" viewBox="0 0 14 14" fill="currentColor"><path d="M1 1h4v4H1zM1 9h4v4H1zM9 5h4v4H9z"></path></svg></span><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 0v12M0 6h12"></path></svg><span class="mono how-you">You</span></div></div><span class="mono">01.</span><h3 class="md">Free call.</h3><p class="sub" style="margin: 0; max-width: 30ch;">We learn how your team works and where time goes.</p></li>
+<li data-rv style="--dl: .08s; display: flex; flex-direction: column; gap: 14px;"><div class="panel how-art" aria-hidden="true"><span class="mono">Sample report</span><div class="how-rep"><span class="how-rep-name">Invoice intake<span class="mono pill" style="border-color: var(--acc-bd); color: var(--acc-tx);">High</span></span><span class="how-bar-row"><span class="bar" style="height: 6px; width: 100%; background: var(--bar);"></span><span class="mono hrs" style="letter-spacing: 0; text-transform: none;">38 h</span></span><span class="how-bar-row"><span class="bar" style="height: 6px; width: 8%; background: var(--acc-tx);"></span><span class="mono hrs" style="letter-spacing: 0; text-transform: none; color: var(--acc-tx);">3 h</span></span></div></div><span class="mono">02.</span><h3 class="md">Process analysis.</h3><p class="sub" style="margin: 0; max-width: 30ch;">Each process measured in hours, with a clear list of what to automate.</p></li>
+<li data-rv style="--dl: .16s; display: flex; flex-direction: column; gap: 14px;"><div class="panel how-art" aria-hidden="true"><span class="mono">Test run</span><ul class="mono how-log"><li><span class="how-chk"><svg width="9" height="9" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 4.8l2 2L7.5 2.4"></path></svg></span><span>Invoice from Müller GmbH received</span></li><li><span class="how-chk"><svg width="9" height="9" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 4.8l2 2L7.5 2.4"></path></svg></span><span>Matched to purchase order PO-20817</span></li><li><span class="how-chk"><svg width="9" height="9" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 4.8l2 2L7.5 2.4"></path></svg></span><span>Confident match, no review needed</span></li></ul></div><span class="mono">03.</span><h3 class="md">Build.</h3><p class="sub" style="margin: 0; max-width: 30ch;">We build the first agents, test them on your real cases, and train your team.</p></li>
+<li data-rv style="--dl: .24s; display: flex; flex-direction: column; gap: 14px;"><div class="panel how-art" aria-hidden="true"><span class="mono">After launch</span><div class="how-run"><span class="mono how-run-name" style="color: var(--tx);"><span class="{{liveCls}}" style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc-tx);"></span>Invoice intake · <span style="color: var(--acc-tx);">running</span></span><span class="mono how-run-log"><span style="color: var(--mut);">09:41:05</span> Booked in accounting. Done in 3 seconds</span></div></div><span class="mono">04.</span><h3 class="md">Run and improve.</h3><p class="sub" style="margin: 0; max-width: 30ch;">Monitoring, cost tracking and monthly improvements.</p></li>
 </ol>
 </section>
 
@@ -627,7 +692,7 @@ h1.pre:has(.wd),h2.pre:has(.wd),h3.pre:has(.wd){opacity:1;filter:none;transform:
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":11900}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { q: 0, sc: -1, step: -1, answered: false, wf: 0, paused: false, mqPaused: false, loading: true, leaving: false, pct: 0, theme: 'auto', menu: false, offerOpen: {} }; this.timers = []; }
+  constructor(props) { super(props); this.state = { q: 0, sc: -1, step: -1, answered: false, wf: 0, paused: false, mqPaused: false, loading: true, leaving: false, pct: 0, theme: 'auto', menu: false, offerOpen: {}, calcPeople: '2', calcHours: '10', calcShare: 50, calcCost: '' }; this.timers = []; }
   componentDidMount() {
     var self = this;
     try { var saved = window.localStorage.getItem('ferbert-theme'); if (saved === 'light' || saved === 'dark') { this.setState({ theme: saved }); } } catch (e) {}
@@ -725,6 +790,7 @@ class Component extends DCLogic {
       n.lineColor = done ? LIME : 'var(--ln3)';
       n.miniColor = lit ? 'var(--tx)' : 'var(--mut)';
       n.miniDot = lit ? LIME : 'var(--ln2)';
+      n.state = done ? 'done' : (active ? 'active' : '');
       return n;
     });
     var logDefs = [
@@ -735,6 +801,11 @@ class Component extends DCLogic {
       { t: '09:41:05', msg: 'Booked in accounting. Done in 3 seconds' }
     ];
     var logs = logDefs.filter(function (l, i) { return w > i + 1 || w >= 6; });
+    // Hero panel on desktop: the newest log line, or the status while nothing is logged yet.
+    var heroLog = logs.length ? logs[logs.length - 1] : { t: '', msg: w === 0 ? 'new email arriving' : 'running' };
+    var num = function (v, hi) { var n = parseFloat(v); return Math.min(hi, Math.max(0, isFinite(n) ? n : 0)); };
+    var calc = { cost: num(this.state.calcCost, 10000) };
+    calc.weekly = Math.round(num(this.state.calcPeople, 10000) * num(this.state.calcHours, 168) * (this.state.calcShare / 100));
     var tools = ['Gmail', 'Outlook', 'Google Drive', 'SharePoint', 'Slack', 'WhatsApp', 'Shopify', 'HubSpot', 'Zendesk', 'DATEV', 'SAP', 'Holded'];
 
     var deliverables = [
@@ -851,6 +922,7 @@ class Component extends DCLogic {
       toggleMq: function () { self.setState({ mqPaused: !self.state.mqPaused }); },
       wfStatus: w >= 6 ? 'done, waiting for the next email' : (w === 0 ? 'new email arriving' : 'running'),
       wfShort: w >= 6 ? 'done' : (w === 0 ? 'new email' : 'running'),
+      heroLogT: heroLog.t, heroLogMsg: heroLog.msg,
       wfDot: w >= 6 ? 'var(--mut)' : LIME,
       nodes: nodes, logs: logs, tools: tools, deliverables: deliverables, report: report,
       steps: steps, asks: asks, busy: busy, busyStr: busy ? 'true' : 'false', liveCls: this.state.paused ? '' : 'live',
@@ -858,7 +930,15 @@ class Component extends DCLogic {
       hasQuestion: !!cur, noQuestion: !cur, question: cur ? cur.ask : '', thinking: busy, stepNo: busy ? (st + 1) + '/' + stepDefs.length : '', stepTitle: busy ? stepDefs[st].title : '', answered: this.state.answered,
       answer: cur ? cur.answer : '', sources: cur ? cur.sources : [],
       questions: questions, docs: docs, answers: answers,
-      services: services, trust: trust, offers: offers, faq: faq
+      services: services, trust: trust, offers: offers, faq: faq,
+      // Savings estimate: the visitor's own numbers; empty or half-typed fields count as 0.
+      calcPeople: this.state.calcPeople, calcHours: this.state.calcHours, calcShare: this.state.calcShare, calcCost: this.state.calcCost,
+      calcWeekly: calc.weekly.toLocaleString('en'), calcYearly: (calc.weekly * 46).toLocaleString('en'),
+      calcHasMoney: calc.cost > 0, calcMoney: (calc.weekly * 46 * calc.cost).toLocaleString('en', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }),
+      setCalcPeople: function (e) { self.setState({ calcPeople: e.target.value }); },
+      setCalcHours: function (e) { self.setState({ calcHours: e.target.value }); },
+      setCalcShare: function (e) { self.setState({ calcShare: Number(e.target.value) }); },
+      setCalcCost: function (e) { self.setState({ calcCost: e.target.value }); }
     };
   }
 }
