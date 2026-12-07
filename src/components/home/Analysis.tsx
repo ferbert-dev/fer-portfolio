@@ -1,14 +1,15 @@
-import type { Dictionary } from '@/content';
+import type { Dictionary, Locale } from '@/content';
 import { PrimaryButton } from '@/components/ui/Button';
 import { Pill } from '@/components/ui/Controls';
 import { Heading, Lead, SectionLabel } from '@/components/ui/Heading';
 import { Section } from '@/components/ui/Layout';
+import { Calculator } from './Calculator';
 import { pad } from './format';
 import { tag } from '@/lib/analytics';
 
 const levelTone = { high: 'good', medium: 'warn', low: 'muted' } as const;
 
-export function Analysis({ analysis, cta, contactHref }: { analysis: Dictionary['home']['analysis']; cta: string; contactHref: string }) {
+export function Analysis({ analysis, cta, contactHref, locale }: { analysis: Dictionary['home']['analysis']; cta: string; contactHref: string; locale: Locale }) {
   const r = analysis.report;
   const max = Math.max(...r.rows.map((row) => row.before));
   return (
@@ -77,6 +78,7 @@ export function Analysis({ analysis, cta, contactHref }: { analysis: Dictionary[
           </div>
         </figure>
       </div>
+      <Calculator calc={analysis.calc} locale={locale} contactHref={contactHref} />
     </Section>
   );
 }

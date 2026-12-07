@@ -214,6 +214,21 @@ export const de: Dictionary = {
         "[DE] What AI can take over, ranked by savings and risk",
         "[DE] A build plan with cost, timeline and expected payback"
       ],
+      "calc": {
+        "title": "[DE] Estimate your own numbers.",
+        "lead": "[DE] Rough numbers are enough. The analysis measures the real ones.",
+        "people": "[DE] People doing this work",
+        "hours": "[DE] Hours each, per week",
+        "share": "[DE] Share an agent could take over",
+        "shareHint": "[DE] Your guess. The analysis measures it per process.",
+        "cost": "[DE] Cost per hour in euros (optional)",
+        "costPlaceholder": "[DE] e.g. 40",
+        "weekly": "[DE] hours a week back",
+        "yearly": "[DE] hours a year",
+        "money": "[DE] a year in working time",
+        "note": "[DE] Over {weeks} working weeks. An estimate, not a promise.",
+        "send": "[DE] Send these numbers"
+      },
       "report": {
         "title": "[DE] Process analysis",
         "note": "[DE] Sample report · fictional company",
@@ -643,6 +658,12 @@ export const de: Dictionary = {
         "[DE] 2–6 weeks."
       ],
       "cadenceLabel": "[DE] 30 minutes, 1 week, 2 to 6 weeks",
+      "artefacts": {
+        "call": "[DE] Free call · 30 min · Video",
+        "report": "[DE] Sample report",
+        "test": "[DE] Test run",
+        "run": "[DE] After launch"
+      },
       "cadenceLead": "[DE] A free first call. A process analysis in one week. Then your first agent, tested on your real cases before it goes live.",
       "steps": [
         {
@@ -868,6 +889,7 @@ export const de: Dictionary = {
       "message": "[DE] Which process takes your team too long?",
       "placeholder": "[DE] e.g. Two people spend most of Monday copying orders from email into our ERP.",
       "hint": "[DE] Who does it, how often, in which tools. Rough numbers are fine.",
+      "estimate": "[DE] My estimate from your website: {people} people, {hours} hours a week each, about {share} % an agent could take over: about {weekly} hours a week back.",
       "opensMail": "[DE] Opens your email app with the message ready to send.",
       "privacy": "[DE] We only use your details to reply.",
       "privacyLink": "[DE] Privacy",

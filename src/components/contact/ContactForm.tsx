@@ -1,12 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import type { Dictionary } from '@/content';
 import { site } from '@/content';
 import { ArrowTile, SubmitButton } from '@/components/ui/Button';
 import { Field, ToggleChip } from '@/components/ui/Controls';
 import { trackEvent } from '@/lib/analytics';
+import { estimate } from '@/components/home/Calculator';
 
 type Props = { form: Dictionary['contact']['form']; sent: Dictionary['contact']['sent']; privacyHref: string };
 type Errors = Partial<Record<'name' | 'email' | 'message', string>>;
@@ -45,6 +46,16 @@ export function ContactForm({ form, sent, privacyHref }: Props) {
   const [mailto, setMailto] = useState<string | null>(null);
   const [values, setValues] = useState<Values | null>(null);
   const [errors, setErrors] = useState<Errors>({});
+  // Coming from the savings estimate on the home page: start the message with its numbers.
+  const [fromEstimate, setFromEstimate] = useState('');
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const [people, hours, share] = ['people', 'hours', 'share'].map((k) => Number(q.get(k)));
+    if (!(people > 0 && hours >= 0 && share > 0 && share <= 100)) return;
+    const { weekly } = estimate(people, hours, share);
+    const v: Record<string, number> = { people, hours, share, weekly };
+    setFromEstimate(form.estimate.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? '')));
+  }, [form.estimate]);
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -119,7 +130,7 @@ export function ContactForm({ form, sent, privacyHref }: Props) {
         </div>
       </fieldset>
       <Field htmlFor="msg" label={form.message} error={errors.message} errorId="message-err" hint={form.hint}>
-        <textarea className="inp" id="msg" name="message" rows={6} placeholder={form.placeholder} defaultValue={values?.message} {...aria('message')} />
+        <textarea key={fromEstimate ? 'estimate' : 'empty'} className="inp" id="msg" name="message" rows={6} placeholder={form.placeholder} defaultValue={values?.message ?? (fromEstimate ? `${fromEstimate}\n\n` : undefined)} {...aria('message')} />
       </Field>
       <div className="cf-foot">
         <span className="sub cf-note">{form.opensMail} {form.privacy} <Link href={privacyHref} className="c-tx">{form.privacyLink}</Link></span>

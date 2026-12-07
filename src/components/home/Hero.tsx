@@ -66,6 +66,9 @@ export function Hero({ hero, workflow, common, contactHref }: Props) {
   }, []);
 
   const short = wf >= 6 ? workflow.short.done : wf === 0 ? workflow.short.arriving : workflow.short.running;
+  // Desktop panel: the newest line of the run log, or the status while nothing is logged yet.
+  const logged = workflow.logs.filter((_, i) => wf > i + 1 || wf >= 6);
+  const log = logged[logged.length - 1];
   const t = hero.title;
   const full = `${t.before}${t.mark}${t.after}`;
   // Punctuation directly after the marked word stays with it on one line.
@@ -107,12 +110,16 @@ export function Hero({ hero, workflow, common, contactHref }: Props) {
               {tail.map((w, i) => word(w, `t${i}`))}
             </span>
           </h1>
+          {/* Desktop: copy on the left, the live run panel on the right. Tablet and phone: stacked, with the compact card. */}
+          <div className="hero-low">
+          <div className="hero-copy">
           <p className="sub hero-lead" data-rv="" style={{ ['--dl' as string]: '.95s' }}>{hero.lead}</p>
           <div className="hero-ctas" data-rv="" style={{ ['--dl' as string]: '1.15s' }}>
             <PrimaryButton href={contactHref} label={common.cta} track={tag('cta_click', 'hero', 'book-call')} />
             <OutlineButton href="#demos" track={tag('cta_click', 'hero', 'watch-agent')}>{hero.secondary}</OutlineButton>
           </div>
           <p className="mono hero-note" data-rv="" style={{ ['--dl' as string]: '1.3s' }}>{common.ctaNote}</p>
+          </div>
 
           <div className="hero-card" data-rv="" style={{ ['--dl' as string]: '1.55s' }}>
             <div className="hc-main">
@@ -131,13 +138,19 @@ export function Hero({ hero, workflow, common, contactHref }: Props) {
               {workflow.nodes.map((n, i) => {
                 const { done, active } = nodeState(wf, i);
                 return (
-                  <li key={i} className="mono" data-lit={done || active || undefined}>
+                  <li key={i} className="mono" data-lit={done || active || undefined} data-state={done ? 'done' : active ? 'active' : undefined}>
                     <span className="hc-sq" />
-                    {n.short}
+                    <span className="hc-short">{n.short}</span>
+                    <span className="hc-long">{n.title}</span>
+                    <span className="hc-kind">{n.kind}</span>
                   </li>
                 );
               })}
             </ol>
+            <div className="mono hc-log" aria-hidden="true">
+              {log ? <><span className="wf-time">{log.t}</span><span>{log.msg}</span></> : <span>{wf === 0 ? workflow.status.arriving : workflow.status.running}</span>}
+            </div>
+          </div>
           </div>
         </div>
 
