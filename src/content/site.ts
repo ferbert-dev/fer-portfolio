@@ -1,22 +1,48 @@
 /**
- * Facts about Ferbert that are the same in every language.
+ * Facts about Ferbert, in one place: change a value here and every page that
+ * shows it (header, footer, contact, Impressum, search data) follows.
+ * They are public and the same in every language, so they live in code, not
+ * in environment variables; only the site address can also be overridden per
+ * deployment with NEXT_PUBLIC_SITE_URL (see src/lib/seo.ts).
  *
  * Values the owner still has to supply are written in [SQUARE BRACKETS] and
- * rendered as-is, so they stay visible until they are replaced. A link whose
- * target is unknown is `null` and renders as plain text, never as a dead link.
+ * rendered as-is, so they stay visible until they are replaced.
  */
+
+/** A contact channel: where it links and what visitors read. */
+export type Channel = { href: string; label: string };
+
 export const site = {
   name: 'Ferbert',
   /** Public address of the site: used for canonical links, the sitemap and share previews. */
   url: 'https://iferbert.vercel.app',
   email: 'ferbertigo@gmail.com',
-  github: 'https://github.com/ferbert-dev',
+  phone: '+49 163 8731153',
+  /** Booking page for the free call. While null, "Book a free call" leads to the contact form. */
   bookingUrl: null as string | null,
-  linkedin: null as string | null,
-  whatsapp: null as string | null,
-  telegram: null as string | null,
-  x: null as string | null,
-} as const;
+
+  /** Company details for the Impressum and for search engines. */
+  company: {
+    legalName: '[LEGAL NAME, e.g. Ferbert S.L.]',
+    street: '[STREET, POSTCODE]',
+    city: 'Valencia',
+    country: { en: 'Spain', de: 'Spanien' },
+    countryCode: 'ES',
+    representative: 'Igor Ferbert',
+    register: '[REGISTRO MERCANTIL, ENTRY]',
+    vatId: '[ES NIF / VAT NUMBER]',
+  },
+
+  /**
+   * Contact channels. A channel is shown on the contact page only once it is set,
+   * e.g. linkedin: { href: 'https://www.linkedin.com/company/…', label: 'Ferbert' }.
+   */
+  github: { href: 'https://github.com/ferbert-dev', label: 'ferbert-dev' } as Channel | null,
+  linkedin: null as Channel | null,
+  whatsapp: null as Channel | null,
+  telegram: null as Channel | null,
+  x: null as Channel | null,
+};
 
 /** Languages of the site. English is the default; German is a placeholder until translated (see de.ts). */
 export const locales = ['en', 'de'] as const;

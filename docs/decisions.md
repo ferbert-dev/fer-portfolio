@@ -4,6 +4,15 @@ Decisions made by the owner, Igor Ferbert. Dated 2026-10-10 unless noted. Decisi
 
 ## In force
 
+### 20. Readability round and company facts in one file
+2026-12-07, after a usability review of the live site (axe: 0 issues on 4 pages, phone and desktop, both themes):
+- **Labels:** the mono labels are 12px at every width (they were 11px above 900px).
+- **Support agent demo:** until a question is picked, the empty chat says what to do; the hint under the questions only says the demo uses sample data.
+- **Browser bar:** the `theme-color` meta follows the theme chosen on the site, not only the system theme.
+- **Phone:** no double-tap zoom delay (`touch-action: manipulation`; pinch zoom stays). The email field has spellcheck off.
+- **Company facts in one place:** email, phone, booking link, contact channels and the Impressum details (legal name, address, representative, register, VAT ID) live in `src/content/site.ts`. Contact, Impressum, footer and search data read them from there; the copy files only hold labels. Not environment variables: the values are public, the same in every language, and should be reviewed in pull requests like any copy. Only the site address can also be set per deployment (`NEXT_PUBLIC_SITE_URL`).
+- **Phone number** for the Impressum: +49 163 8731153.
+
 ### 19. Critique round: credibility basics and fit on every screen
 2026-11-11: the owner approved steps 1 and 2 of the site critique (live site checked at seven screen sizes).
 - **Nothing in brackets reaches visitors on Contact:** a contact channel is shown only once its link is set in `src/content/site.ts` (today: email and GitHub), and the reply-time clause is left out until the owner gives a number (open data 6, 8–11).

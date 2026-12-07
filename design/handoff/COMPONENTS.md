@@ -113,6 +113,7 @@ Two looks are kept as drawn and chosen by a prop: the primary button's arrow (`i
 - Step tiles: idle (`--p2`), active (lime fill and pulsing ring), done (`--acc-tint`, lime icon). The help-centre step expands the retrieved passages with scores; the order step expands a small table.
 - The chat column reserves its height (see table above) so new messages do not push the page. Messages stick to the bottom; older ones scroll out of view at the top.
 - Chat messages: `aria-live="polite"`. Thinking dots: `aria-label="Agent is thinking"`.
+- Until a question is picked, the empty chat says what to do (`.ag-empty`: "Pick a question below to start the demo."; ≤960px it adds that the steps appear under the chat). The hint under the questions only says the demo uses sample data.
 - ≤960px the steps panel is below the chat, so the typing bubble also names the running step (`.msg-step`: "3/6 Search the help centre"). Hidden on desktop, where the steps sit beside the chat.
 
 ### DocumentsDemo (client)
@@ -149,7 +150,7 @@ Two looks are kept as drawn and chosen by a prop: the primary button's arrow (`i
   - Body: the message, a blank line, then Name, Work email, Company, Team size, Topics, one per line ("not given" when empty). Labels are in `contact.form.mail`.
   - The link stays under 1,800 characters; a longer message is shortened with "…", the details always stay.
 - After submit the form is replaced by a status panel (`role="status"`): lime envelope icon, "Your email app should be open now.", the reply note, "Nothing opened? Open the email again or write to …", and "Back to the form", which restores the form with the values still filled in.
-- Only channels with a link in `src/content/site.ts` are shown (decision 19). A handle still in `[BRACKETS]` never reaches visitors.
+- Channels, email, phone and company details live in `src/content/site.ts` (decision 20). A channel shows only once it is set there; the copy holds only the channel names.
 
 ## Blog (client: filters)
 

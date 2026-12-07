@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getDictionary, site } from '@/content';
+import { getDictionary, site, type Channel } from '@/content';
 import { isLocale, localeHref } from '@/lib/i18n';
 import { ArrowTile, ButtonFace } from '@/components/ui/Button';
 import { Page, PageHeader, PageLead } from '@/components/ui/Layout';
@@ -13,8 +13,8 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/contact'
   return { title: getDictionary(locale).contact.metaTitle, alternates: { canonical: localeHref(locale, '/contact') } };
 }
 
-const channelHref: Record<string, string | null> = {
-  email: `mailto:${site.email}`,
+const channels: Record<string, Channel | null> = {
+  email: { href: `mailto:${site.email}`, label: site.email },
   linkedin: site.linkedin,
   whatsapp: site.whatsapp,
   telegram: site.telegram,
@@ -52,14 +52,14 @@ export default async function ContactPage({ params }: PageProps<'/[locale]/conta
           )}
           <div className="panel ct-ch">
             <div className="mono ct-ch-h">{c.other}</div>
-            {/* Only channels that have a link: a handle still in [BRACKETS] never reaches visitors. */}
+            {/* Only channels that are set in site.ts. */}
             {c.channels.map((ch) => {
-              const href = channelHref[ch.key];
-              if (!href) return null;
+              const link = channels[ch.key];
+              if (!link) return null;
               return (
-                <a key={ch.key} className="ch" href={href} {...tag('contact_channel', 'contact', ch.key)}>
+                <a key={ch.key} className="ch" href={link.href} {...tag('contact_channel', 'contact', ch.key)}>
                   <span className="mono ch-name">{ch.name}</span>
-                  <span className="sub ch-handle">{ch.handle}</span>
+                  <span className="sub ch-handle">{link.label}</span>
                   <ArrowTile />
                 </a>
               );

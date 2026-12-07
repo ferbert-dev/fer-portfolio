@@ -47,7 +47,7 @@ Rules:
 | Section h2 | `clamp(38px, 5vw, 72px)` | .97 | -.04em | 400 |
 | h3, lead statements | `clamp(24px, 2.4vw, 34px)` | 1.18 | -.02em | 400 |
 | Body | 16px (lead paragraphs 17px) | 1.45 | -.01em | 400 |
-| Label (Geist Mono) | 11px uppercase, 12px up to 900px wide | 1.3 | .06em | 500 |
+| Label (Geist Mono) | 12px uppercase | 1.3 | .06em | 500 |
 
 - Fonts: Geist 400/500/600 and Geist Mono 400/500 from Google Fonts. In Next.js load them with `next/font/google` (or the `geist` package) and map them to `--font-sans` and `--font-mono`.
 - Headlines use `text-wrap: balance` and a `max-width` in `ch` (11–15ch) so they break into deliberate lines.

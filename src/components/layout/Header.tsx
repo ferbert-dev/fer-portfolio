@@ -8,7 +8,7 @@ import { localeHref, stripLocale } from '@/lib/i18n';
 import { ArrowTile, ButtonFace } from '@/components/ui/Button';
 import { ToggleChip } from '@/components/ui/Controls';
 import { LogoMark } from '@/components/ui/icons';
-import { THEME_KEY, type ThemeMode } from './theme';
+import { THEME_KEY, syncThemeColor, type ThemeMode } from './theme';
 import { tag, trackEvent } from '@/lib/analytics';
 
 const ORDER: ThemeMode[] = ['auto', 'light', 'dark'];
@@ -35,7 +35,10 @@ export function Header({ locale, header, nav, cta }: Props) {
 
   useEffect(() => {
     const t = document.documentElement.getAttribute('data-theme');
-    if (t === 'light' || t === 'dark') setThemeState(t);
+    if (t === 'light' || t === 'dark') {
+      setThemeState(t);
+      syncThemeColor(t);
+    }
   }, []);
 
   useEffect(() => {
@@ -67,6 +70,7 @@ export function Header({ locale, header, nav, cta }: Props) {
     setThemeState(mode);
     trackEvent('theme_change', 'header', mode);
     document.documentElement.setAttribute('data-theme', mode);
+    syncThemeColor(mode);
     try {
       localStorage.setItem(THEME_KEY, mode);
     } catch {}

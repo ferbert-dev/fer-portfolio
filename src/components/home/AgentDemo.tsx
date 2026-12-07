@@ -122,6 +122,12 @@ export function AgentDemo({ agent, demo }: { agent: Dictionary['home']['agent'];
             <Pill>{demo}</Pill>
           </div>
           <div className="ag-msgs" aria-live="polite">
+            {/* Until a question is picked the chat is mostly empty: say what to do there. */}
+            {cur ? null : (
+              <p className="ag-empty">
+                {agent.empty} <span className="ag-empty-below">{agent.emptyBelow}</span>
+              </p>
+            )}
             <div className="bub msg msg-in">{agent.greeting}</div>
             {cur ? <div key={`q${sc}`} className="bub msg msg-out">{cur.ask}</div> : null}
             {busy ? (

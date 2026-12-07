@@ -10,7 +10,7 @@ import { Footer } from '@/components/layout/Footer';
 import { Tracker } from '@/components/layout/Tracker';
 import { Analytics } from '@vercel/analytics/next';
 import { Motion } from '@/components/layout/Motion';
-import { themeScript } from '@/components/layout/theme';
+import { THEME_COLORS, themeScript } from '@/components/layout/theme';
 import '../globals.css';
 import '@/styles/chrome.css';
 import '@/styles/home.css';
@@ -41,8 +41,8 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#050505' },
-    { media: '(prefers-color-scheme: light)', color: '#FAFAF8' },
+    { media: '(prefers-color-scheme: dark)', color: THEME_COLORS.dark },
+    { media: '(prefers-color-scheme: light)', color: THEME_COLORS.light },
   ],
 };
 
