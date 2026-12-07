@@ -174,7 +174,8 @@ Two looks are kept as drawn and chosen by a prop: the primary button's arrow (`i
 
 ## Legal
 
-- Content: `legal`. Header: h1, last-updated line, the binding-language note and a dashed amber "draft" note (remove the draft note once a lawyer has completed the text).
+- Content: `legal`. Header: h1 and the last-updated line.
+- `site.showImpressum` (decision 22): while false, the page is the privacy notice only. Title `legal.privacyOnly` ("Your data and privacy."), no Impressum section or list entry, sections numbered 01–03, no "Impressum" link in the footer, no phone or address in the search data. While true, the title is "Impressum and privacy." and the Impressum comes first (01–04). The canvas has the same switch as a Tweak on D-Legal ("Show Impressum").
 - Desktop: "On this page" list on the left, article on the right. Smaller screens stack the list above the article.
 - Impressum is a `dl` (label column then value; label above value on phone). The agents-and-data list uses lime tick icons.
 

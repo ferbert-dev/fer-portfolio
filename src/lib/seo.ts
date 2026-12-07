@@ -16,8 +16,8 @@ export function organizationJsonLd(description: string): string {
     logo: `${siteUrl}/icon.svg`,
     description,
     email: site.email,
-    telephone: site.phone,
-    address: { '@type': 'PostalAddress', addressLocality: site.company.city, addressCountry: site.company.countryCode },
+    // Phone and address are published with the Impressum only (site.showImpressum).
+    ...(site.showImpressum ? { telephone: site.phone, address: { '@type': 'PostalAddress', addressLocality: site.company.city, addressCountry: site.company.countryCode } } : {}),
     areaServed: 'Europe',
     sameAs: [site.github, site.linkedin, site.x].flatMap((c) => (c ? [c.href] : [])),
   };

@@ -43,7 +43,6 @@ textarea.inp{resize:vertical;line-height:1.5}
 /* Legal */
 .legal-meta{display:flex;flex-direction:column;gap:12px;max-width:440px}
 .legal-meta>p{margin:0}
-.draft{padding:10px 12px;border:1px dashed var(--warn-bd);border-radius:10px;color:var(--warn-tx);line-height:1.5}
 .toc>span{padding-bottom:14px}
 .art>.blk:first-child{padding-top:0}
 .imp>div{display:contents}

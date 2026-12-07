@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Ferbert — Impressum and privacy</title>
+<title>Ferbert — Privacy</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -112,22 +112,22 @@ body{margin:0}
 <main class="wrap" style="padding-top: clamp(56px, 7vw, 104px); padding-bottom: clamp(56px, 7vw, 104px);">
 <div class="mono lab">Legal</div>
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; padding: clamp(28px, 4vw, 56px) 0 clamp(36px, 4.5vw, 64px);">
-<h1 class="lg"><span class="wd load" style="--words: 3;"><span class="w"><span style="--i: 0;">Impressum</span></span> <span class="w"><span style="--i: 1;">and</span></span> <span class="w"><span style="--i: 2;"><span class="mk">privacy</span>.</span></span></span></h1>
+<sc-if value="{{showImp}}" hint-placeholder-val="{{false}}"><h1 class="lg"><span class="wd load" style="--words: 3;"><span class="w"><span style="--i: 0;">Impressum</span></span> <span class="w"><span style="--i: 1;">and</span></span> <span class="w"><span style="--i: 2;"><span class="mk">privacy</span>.</span></span></span></h1></sc-if>
+<sc-if value="{{hideImp}}" hint-placeholder-val="{{true}}"><h1 class="lg"><span class="wd load" style="--words: 4;"><span class="w"><span style="--i: 0;">Your</span></span> <span class="w"><span style="--i: 1;">data</span></span> <span class="w"><span style="--i: 2;">and</span></span> <span class="w"><span style="--i: 3;"><span class="mk">privacy</span>.</span></span></span></h1></sc-if>
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 440px;">
-<span class="mono">Last updated [DATE]</span>
-<p class="sub" style="margin: 0;">The German version of this page is the legally binding one for clients in Germany.</p>
-<p class="mono" style="margin: 0; padding: 10px 12px; border: 1px dashed var(--warn-bd); border-radius: 10px; color: var(--warn-tx); line-height: 1.5;">Draft structure for your lawyer to complete. Not legal advice.</p>
+<span class="mono">Last updated 7 December 2026</span>
 </div>
 </div>
 <div class="lg-grid">
 <nav class="toc mono" aria-label="On this page">
 <span style="padding-bottom: 14px;">On this page</span>
-<a href="#impressum">Impressum<span class="lnk-t"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"></path></svg></span></a>
+<sc-if value="{{showImp}}" hint-placeholder-val="{{false}}"><a href="#impressum">Impressum<span class="lnk-t"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"></path></svg></span></a></sc-if>
 <a href="#privacy">Privacy notice<span class="lnk-t"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"></path></svg></span></a>
 <a href="#ai">How our agents use data<span class="lnk-t"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"></path></svg></span></a>
 <a href="#rights">Your rights<span class="lnk-t"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"></path></svg></span></a>
 </nav>
 <article class="art">
+<sc-if value="{{showImp}}" hint-placeholder-val="{{false}}">
 <section class="blk" id="impressum" style="padding-top: 0;">
 <span class="mono">01</span>
 <h2 class="md">Impressum</h2>
@@ -135,24 +135,25 @@ body{margin:0}
 <sc-for list="{{imprint}}" as="r" hint-placeholder-count="7"><dt class="mono" style="padding-top: 17px;">{{r.k}}</dt><dd>{{r.v}}</dd></sc-for>
 </dl>
 </section>
-<section class="blk" id="privacy">
-<span class="mono">02</span>
+</sc-if>
+<section class="blk" id="privacy" style="padding-top: {{privacyTop}};">
+<span class="mono">{{nPrivacy}}</span>
 <h2 class="md">Privacy notice</h2>
-<p>We only collect what we need to answer you and run this website. When you write to us through the contact form, we use your name, email, company and message to reply. We keep enquiries for [RETENTION PERIOD] and never sell or share them for advertising.</p>
-<p>This website is hosted by [HOSTING PROVIDER, REGION]. We use [ANALYTICS: e.g. none / privacy-friendly analytics without cookies].</p>
+<p>We only collect what we need to answer you and run this website. When you write to us through the contact form, we use your name, email, company and message to reply. We keep enquiries for 12 months after our last contact, and never sell or share them for advertising. You can withdraw your consent and ask us to delete your data at any time.</p>
+<p>This website is hosted by Vercel Inc. To learn which pages are useful, we use Vercel Web Analytics. It sets no cookies and does not identify you: visits are counted with a hash of the request that is discarded after 24 hours, and we only see totals such as page views, the referring website, country, browser and device type. We do not record names, email addresses or anything you type.</p>
 </section>
 <section class="blk" id="ai">
-<span class="mono">03</span>
+<span class="mono">{{nAi}}</span>
 <h2 class="md">How our agents use data</h2>
 <ul class="chk">
 <li><span aria-hidden="true" style="flex: 0 0 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: var(--acc-tint); color: var(--acc-tx); display: grid; place-items: center;"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.3l2 2L8 3"></path></svg></span><span>Client data is processed only under a signed data processing agreement (AVV / DPA).</span></li>
-<li><span aria-hidden="true" style="flex: 0 0 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: var(--acc-tint); color: var(--acc-tx); display: grid; place-items: center;"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.3l2 2L8 3"></path></svg></span><span>Agents run on EU-hosted infrastructure and EU-region AI models: [PROVIDERS AND REGIONS].</span></li>
+<li><span aria-hidden="true" style="flex: 0 0 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: var(--acc-tint); color: var(--acc-tx); display: grid; place-items: center;"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.3l2 2L8 3"></path></svg></span><span>Agents run on Amazon Web Services (AWS) and Google Cloud (GCP), in EU regions, with EU-region AI models.</span></li>
 <li><span aria-hidden="true" style="flex: 0 0 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: var(--acc-tint); color: var(--acc-tx); display: grid; place-items: center;"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.3l2 2L8 3"></path></svg></span><span>Client data is not used to train AI models.</span></li>
 <li><span aria-hidden="true" style="flex: 0 0 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: var(--acc-tint); color: var(--acc-tx); display: grid; place-items: center;"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.3l2 2L8 3"></path></svg></span><span>Every agent action is logged; clients can review and export the logs.</span></li>
 </ul>
 </section>
 <section class="blk" id="rights">
-<span class="mono">04</span>
+<span class="mono">{{nRights}}</span>
 <h2 class="md">Your rights</h2>
 <p>You can ask what data we hold about you, have it corrected or deleted, and object to its use. Write to <a href="mailto:ferbertigo@gmail.com" style="color: var(--tx);">ferbertigo@gmail.com</a>. You can also complain to your data protection authority.</p>
 </section>
@@ -168,14 +169,14 @@ body{margin:0}
 </div>
 </div>
 <div class="mono" style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start;">
-<span style="display: flex; flex-wrap: wrap; gap: 8px 22px;"><a class="navl" href="https://github.com/ferbert-dev" style="padding: 0;">GitHub</a><a class="navl" href="D-Legal.dc.html" style="padding: 0;">Impressum</a><a class="navl" href="D-Legal.dc.html" style="padding: 0;">Privacy</a></span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px 22px;"><a class="navl" href="https://github.com/ferbert-dev" style="padding: 0;">GitHub</a><sc-if value="{{showImp}}" hint-placeholder-val="{{false}}"><a class="navl" href="D-Legal.dc.html" style="padding: 0;">Impressum</a></sc-if><a class="navl" href="D-Legal.dc.html" style="padding: 0;">Privacy</a></span>
 <span>© 2026 Ferbert, Valencia, Spain</span>
 </div>
 </div>
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"showImpressum":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1900}}'>
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = Object.assign({ theme: 'auto', menu: false }, {}); }
   componentDidMount() {
@@ -198,7 +199,10 @@ class Component extends DCLogic {
   }
   renderVals() {
     var self = this;
+    // The Impressum is hidden until Ferbert is registered (decision 22); the Tweak shows it again.
+    var imp = !!(this.props.showImpressum ?? false), n = function (i) { return '0' + (i + (imp ? 1 : 0)); };
     return Object.assign(this.shell(), {
+      showImp: imp, hideImp: !imp, nPrivacy: n(1), nAi: n(2), nRights: n(3), privacyTop: imp ? '56px' : '0',
       imprint: [
         { k: 'Company', v: '[LEGAL NAME, e.g. Ferbert S.L.]' },
         { k: 'Address', v: '[STREET, POSTCODE] Valencia, Spain' },
