@@ -4,6 +4,9 @@ Decisions made by the owner, Igor Ferbert. Dated 2026-10-10 unless noted. Decisi
 
 ## In force
 
+### 23. No GitHub on the site
+2026-12-07: the owner's GitHub is not shown to visitors: no footer link, no row on the contact page, not in the search data, and not in the copy or the design canvas. The code repository itself stays on GitHub; it is how Vercel deploys the site.
+
 ### 22. Impressum hidden until Ferbert is registered; privacy notice completed
 2026-12-07: the owner has no clients yet and will register as autónomo once the first ones come. Until then:
 - **Impressum hidden** behind one switch, `showImpressum` in `src/content/site.ts`. While off, `/legal` is the privacy notice only ("Your data and privacy."), the footer has no Impressum link, and the search data carries no phone or address. To show it, fill in the company details and set the switch to true. The canvas has the same switch as a Tweak on D-Legal, and a note beside the legal artboards.

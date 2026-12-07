@@ -44,7 +44,6 @@ export const site = {
    * Contact channels. A channel is shown on the contact page only once it is set,
    * e.g. linkedin: { href: 'https://www.linkedin.com/company/…', label: 'Ferbert' }.
    */
-  github: { href: 'https://github.com/ferbert-dev', label: 'ferbert-dev' } as Channel | null,
   linkedin: null as Channel | null,
   whatsapp: null as Channel | null,
   telegram: null as Channel | null,

@@ -27,7 +27,7 @@ For each item the owner can give the value, or say "hide" to remove the element.
 | 10 | Telegram handle | `[HANDLE]` |
 | 11 | X handle | `[HANDLE]` |
 
-Already filled: email (ferbertigo@gmail.com) and GitHub (ferbert-dev). Channels 8–11 are hidden on the site until their link is set in `src/content/site.ts` (decision 19).
+Already filled: email (ferbertigo@gmail.com). GitHub is not shown on the site (decision 23). Channels 8–11 are hidden on the site until their link is set in `src/content/site.ts` (decision 19).
 
 ## Impressum and privacy
 

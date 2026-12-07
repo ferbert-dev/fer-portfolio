@@ -19,7 +19,6 @@ const channels: Record<string, Channel | null> = {
   whatsapp: site.whatsapp,
   telegram: site.telegram,
   x: site.x,
-  github: site.github,
 };
 
 export default async function ContactPage({ params }: PageProps<'/[locale]/contact'>) {

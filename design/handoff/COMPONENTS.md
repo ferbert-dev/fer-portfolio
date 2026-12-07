@@ -67,7 +67,7 @@ Two looks are kept as drawn and chosen by a prop: the primary button's arrow (`i
 
 ### Footer
 - Source: any page. Content: `footer`, `site.email`.
-- 28px-radius panel 12px from the edges: large email link, page pills, then GitHub, Impressum, Privacy and the copyright line. Wraps to one column on phone.
+- 28px-radius panel 12px from the edges: large email link, page pills, then Privacy (and Impressum while it is shown, decision 22) and the copyright line. No GitHub link (decision 23). Wraps to one column on phone.
 
 ## Home
 
